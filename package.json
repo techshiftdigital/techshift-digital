@@ -1,13 +1,18 @@
 {
   "name": "techshift-digital",
-  "version": "5.0.5",
+  "version": "5.2.1",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "check": "node qa/verify.mjs public",
-    "verify:dist": "node qa/verify-agreed-site-fixes.mjs dist && node qa/verify.mjs dist",
-    "test:agreed-fixes": "node tests/test-agreed-site-fixes.mjs"
+    "build:admin": "node scripts/build-admin.mjs",
+    "generate:public": "node scripts/generate-content.mjs public",
+    "check": "node scripts/generate-content.mjs public && node qa/verify.mjs public && node qa/verify-seo-remediation.mjs public && node qa/verify-publishing.mjs public",
+    "verify:dist": "node qa/verify-agreed-site-fixes.mjs dist && node qa/verify.mjs dist && node qa/verify-seo-remediation.mjs dist && node qa/verify-publishing.mjs dist",
+    "test:agreed-fixes": "node tests/test-agreed-site-fixes.mjs",
+    "rebuild:index": "node scripts/rebuild-article-index.mjs",
+    "test:scale": "node qa/test-publishing-scale.mjs",
+    "validate:release": "npm run check && npm run build && npm run verify:dist && npm run build:admin && (cd cloudflare-worker && npm run check) && npm run test:scale"
   },
   "engines": {
     "node": ">=20"

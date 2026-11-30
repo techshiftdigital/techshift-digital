@@ -1,35 +1,41 @@
-# TechShift Digital v5.0.6 — video thumbnail hotfix
+# TechShift Digital v5.2.1 — final deployment candidate
 
-This is a focused overlay for the working v5.0.5 repository.
+This package revises v5.2.0 without redesigning the public website. It preserves the existing calculators, 166-video library, multilingual routes, SEO recovery work, redirects, design, owner-only dashboard, and static HTML generation for published articles.
 
-## Change size
+## What changed in v5.2.1
 
-Only **two production files** are replaced:
+- A private `content/articles-index.json` lets the dashboard list all articles with one GitHub request; full article JSON loads only when opened.
+- Article files are locale-safe (`content/articles/en|es|pt-br/<slug>.json`), so translations can share a slug.
+- Article/index edits are written through one Git tree and commit, including stale-file deletion after a slug or language change.
+- `translationKey` now drives article-to-article language navigation plus HTML and sitemap `hreflang`.
+- Contact subjects and runtime messages are localized in English, Spanish, and Brazilian Portuguese.
+- Cloudflare Access JWTs are cryptographically verified server-side against the team JWK set, then checked for issuer, audience, expiry, and exact owner email.
+- Drafts and private index data are excluded from public HTML and `data/articles.json`.
+- Publish messages report **saved to GitHub / deployment pending**, never “live” before Cloudflare succeeds.
+- Worker commands pin Wrangler 4.55.0, so a clean extraction does not depend on a globally installed CLI.
+- Automated scale validation covers 120 records: 90 published, 30 drafts, and 40 three-language translation groups.
 
-1. `scripts/apply-site-fixes.mjs`
-2. `public/assets/original-videos.js`
+## Validate locally
 
-One independent verifier and deployment notes are added. The package does not replace video data, calculator code, navigation files, CSS for the working v5.0.5 fixes, or page content.
+Use Node.js 20 or newer (Node 24 was used for this release):
 
-## Corrections
+```bash
+npm ci
+npm run validate:release
+```
 
-- Emits plain canonical video URLs: `https://www.youtube.com/watch?v=VIDEO_ID`.
-- Emits plain canonical thumbnail URLs: `https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg`.
-- Removes malformed embedded-link/backtick URL output.
-- Repairs the thumbnail error fallback with the alternate `img.youtube.com` host.
-- Reasserts canonical title, thumbnail and Watch-link destinations at runtime.
-- Removes text nodes and metadata attributes whose complete value is `undefined` or `null` inside original video cards.
-- Uses cache version `20261112.2` for the two video assets only; the v5.0.5 result-layout and hero asset versions remain `20261112.1`.
-- Regenerates all nine localized video listing pages from the original categorized data.
+The Worker syntax check is offline. A clean Worker bundle/deploy dry-run uses the pinned command:
 
-## Preserved invariants
+```bash
+cd cloudflare-worker
+npm run check
+npm run dry-run
+```
 
-- 166 original videos: 94 AI and 72 Excel.
-- Clickable thumbnail, title and Watch on YouTube link for every card.
-- English, Spanish and Brazilian Portuguese listings.
-- Existing video search and category filters.
-- v5.0.5 calculator result-layout, language-selector alignment and clickable tool-title work.
+The dry-run downloads `wrangler@4.55.0` through `npx` on first use.
 
-## Deploy
+## Deployment
 
-See `UPLOAD-TO-GITHUB.md`.
+Start with `DEPLOYMENT-v5.2.1.md`. Do not deploy the public site, dashboard, or Worker until all placeholders are replaced and `STAGING-CHECKLIST-v5.2.1.md` passes.
+
+This archive has not been deployed and contains no GitHub token, Turnstile secret, draft content in the public build, or live owner configuration.

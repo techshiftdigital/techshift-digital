@@ -126,7 +126,7 @@ for (const file of finalHtmlFiles) {
 }
 
 const manifest = {
-  release: 'TechShift Digital v5.0.5',
+  release: 'TechShift Digital v5.1.0',
   stylesheet: stylesheetHref,
   htmlFiles: finalHtmlFiles.length,
   toolDetailPages: localeCounts,
@@ -145,5 +145,5 @@ const manifestPath = join(root, 'assets', 'agreed-site-fixes-manifest.json');
 await mkdir(dirname(manifestPath), { recursive: true });
 await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
-console.log(`Applied TechShift Digital v5.0.5 agreed fixes to ${root}`);
+console.log(`Applied TechShift Digital v5.1.0 agreed fixes to ${root}`);
 console.log(JSON.stringify(manifest));

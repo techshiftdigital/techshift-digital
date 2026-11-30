@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "slug": "replace-with-your-article-slug",
+  "status": "draft",
+  "language": "en",
+  "translationKey": "replace-with-your-article-slug",
+  "title": "Replace with your article title",
+  "seoTitle": "Replace with your article title | TechShift Digital",
+  "description": "Replace this with a concise search description between 120 and 160 characters before publishing the article.",
+  "excerpt": "Replace this summary before publishing.",
+  "category": "artificial-intelligence",
+  "tags": [
+    "example"
+  ],
+  "featuredImage": "/assets/hero.webp",
+  "youtube": "https://youtu.be/VrkF8S85Sxw",
+  "author": {
+    "name": "TechShift Digital",
+    "type": "editorial",
+    "bio": "Practical intelligence for modern work."
+  },
+  "publishedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
+  "featured": false,
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Introduction"
+    },
+    {
+      "type": "paragraph",
+      "html": "Write the opening here. You can add <strong>bold text</strong>, <em>emphasis</em>, and a <a href=\"https://techshiftdigital.com/\">useful link</a>."
+    },
+    {
+      "type": "image",
+      "src": "/assets/hero.webp",
+      "alt": "Describe the image",
+      "caption": "Optional image caption"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Comparison"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Option",
+        "Best for"
+      ],
+      "rows": [
+        [
+          "Option A",
+          "First use case"
+        ],
+        [
+          "Option B",
+          "Second use case"
+        ]
+      ]
+    },
+    {
+      "type": "youtube",
+      "url": "https://youtu.be/VrkF8S85Sxw",
+      "title": "Watch the related TechShift Digital video"
+    },
+    {
+      "type": "paragraph",
+      "html": "Finish with a practical recommendation."
+    }
+  ],
+  "id": "en:replace-with-your-article-slug"
+}

@@ -128,7 +128,7 @@ for (const file of allHtml) {
   if (!html.includes('result-layout-fix.css?v=20261112.1')) fail(`${rel} lost the v5.0.5 result-layout asset`);
 }
 const toolTotal = Object.values(toolCounts).reduce((sum, value) => sum + value, 0);
-if (toolTotal && (toolCounts.en !== 50 || toolCounts.es !== 50 || toolCounts['pt-br'] !== 50)) {
+if (toolTotal && (toolCounts.en !== 75 || toolCounts.es !== 75 || toolCounts['pt-br'] !== 75)) {
   fail(`Tool-page counts changed: ${toolCounts.en} EN, ${toolCounts.es} ES, ${toolCounts['pt-br']} pt-BR`);
 }
 

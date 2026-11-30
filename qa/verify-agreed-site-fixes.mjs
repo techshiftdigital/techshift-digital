@@ -36,7 +36,7 @@ for (const file of htmlFiles) {
 }
 
 for (const [locale, localeFiles] of Object.entries(details)) {
-  if (localeFiles.length !== 50) errors.push(`${locale}: expected 50 tool detail pages, found ${localeFiles.length}`);
+  if (localeFiles.length !== 75) errors.push(`${locale}: expected 75 tool detail pages, found ${localeFiles.length}`);
   for (const file of localeFiles) {
     const path = webPath(file);
     const html = await readFile(file, 'utf8');
@@ -64,7 +64,7 @@ for (const path of expectedIndexes) {
   }
   const html = await readFile(file, 'utf8');
   const cards = html.match(/<article\b[^>]*\bclass=(['"])[^'"]*\btool-card\b[^'"]*\1[^>]*>[\s\S]*?<\/article>/gi) || [];
-  if (cards.length !== 50) errors.push(`${path}: expected 50 tool cards, found ${cards.length}`);
+  if (cards.length !== 75) errors.push(`${path}: expected 75 tool cards, found ${cards.length}`);
   cards.forEach((card, index) => {
     const heading = card.match(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/i)?.[1] || '';
     const titleHref = heading.match(/<a\b[^>]*\bclass=(['"])[^'"]*\btool-title-link\b[^'"]*\1[^>]*\bhref=(['"])(.*?)\2/i)?.[3]
@@ -96,10 +96,10 @@ try { manifest = JSON.parse(await readFile(join(root, 'assets', 'agreed-site-fix
 catch { errors.push('assets/agreed-site-fixes-manifest.json: missing or invalid'); }
 if (manifest) {
   for (const locale of ['en', 'es', 'pt-br']) {
-    if (manifest.toolDetailPages?.[locale] !== 50) errors.push(`manifest: ${locale} tool count is not 50`);
+    if (manifest.toolDetailPages?.[locale] !== 75) errors.push(`manifest: ${locale} tool count is not 75`);
   }
-  if (manifest.toolCards !== 150) errors.push(`manifest: expected 150 tool cards, found ${manifest.toolCards}`);
-  if (manifest.linkedToolTitles !== 150) errors.push(`manifest: expected 150 linked titles, found ${manifest.linkedToolTitles}`);
+  if (manifest.toolCards !== 225) errors.push(`manifest: expected 225 tool cards, found ${manifest.toolCards}`);
+  if (manifest.linkedToolTitles !== 225) errors.push(`manifest: expected 225 linked titles, found ${manifest.linkedToolTitles}`);
 }
 
 if (errors.length) {
@@ -109,4 +109,4 @@ if (errors.length) {
 }
 
 console.log('TechShift Digital agreed-fixes verification passed.');
-console.log('Verified 50 English + 50 Spanish + 50 Brazilian Portuguese tool pages and 150 matching title/action links.');
+console.log('Verified 75 English + 75 Spanish + 75 Brazilian Portuguese tool pages and 225 matching title/action links.');

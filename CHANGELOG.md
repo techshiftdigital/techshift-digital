@@ -1,30 +1,17 @@
-# v5.0.6 focused hotfix
+# Changelog
 
-## Modified
+## v5.2.1 — final deployment candidate
 
-- `scripts/apply-site-fixes.mjs`
-  - canonical plain YouTube and thumbnail URL generation
-  - safe handling of missing/`undefined` metadata
-  - unchanged 94 AI + 72 Excel source-count guards
-  - video-only cache bump to `20261112.2`
+- Replaced per-article dashboard listing with a private one-request article index.
+- Added locale-safe article storage and working translation relationships.
+- Added reciprocal HTML and sitemap hreflang for editorial and article pages.
+- Fully localized Contact subjects and client runtime messages.
+- Added cryptographic Cloudflare Access JWT verification in the Worker.
+- Added atomic article/index Git commits, stale-path cleanup, and saved-vs-live deployment states.
+- Excluded drafts/private index metadata from the public build.
+- Pinned clean Worker commands to Wrangler 4.55.0.
+- Added a 120-record mixed-status multilingual scale test.
 
-- `public/assets/original-videos.js`
-  - valid thumbnail fallback assignment
-  - canonical runtime links and image sources
-  - targeted removal of exact `undefined`/`null` card metadata
-  - unchanged search, filtering and visible-count behavior
+## v5.2.0 — consolidated editorial release
 
-## Added
-
-- `qa/verify-video-thumbnail-fix.mjs`
-- `README.md`
-- `UPLOAD-TO-GITHUB.md`
-
-## Not changed
-
-- Original video JSON source files
-- Calculator implementation or calculator CSS
-- Header/navigation implementation
-- Language selector behavior
-- Tool-title linking implementation
-- `original-videos.css`
+Initial consolidated package with the preserved v5.1.0 SEO foundation, editorial pages, owner dashboard, and publishing/contact Worker.

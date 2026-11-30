@@ -1,0 +1,27 @@
+name = "techshift-publishing-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+## The admin route must be covered by the Cloudflare Access application.
+## Contact is public but protected by Turnstile and strict Origin checks.
+routes = [
+  { pattern = "admin.techshiftdigital.com/api/*", zone_name = "techshiftdigital.com" },
+  { pattern = "techshiftdigital.com/api/contact", zone_name = "techshiftdigital.com" },
+  { pattern = "www.techshiftdigital.com/api/contact", zone_name = "techshiftdigital.com" }
+]
+
+[vars]
+GITHUB_OWNER = "techshiftdigital"
+GITHUB_REPO = "techshift-digital"
+GITHUB_BRANCH = "main"
+ADMIN_EMAIL = "raihan.moin@gmail.com"
+ACCESS_AUD = "9dcc31ffb903e7c8fc23683b23b4612e89b255197a702baad2116ab5112766b7"
+ACCESS_TEAM_DOMAIN = "delicate-queen-eae3.cloudflareaccess.com"
+CONTACT_FROM = "contact@techshiftdigital.com"
+CONTACT_TO = "raihan.moin@gmail.com"
+
+[[send_email]]
+name = "CONTACT_EMAIL"
+destination_address = "raihan.moin@gmail.com"
+

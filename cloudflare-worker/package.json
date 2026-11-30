@@ -1,0 +1,12 @@
+{
+  "name": "techshift-publishing-api",
+  "version": "5.2.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "npx --yes wrangler@4.55.0 deploy",
+    "dev": "npx --yes wrangler@4.55.0 dev",
+    "check": "node --check src/index.js",
+    "dry-run": "npx --yes wrangler@4.55.0 deploy --dry-run"
+  }
+}

@@ -65,7 +65,7 @@ const toolsPath = path.join(source, 'data', 'tools.json');
 if (await exists(toolsPath)) {
   const toolsData = await json(toolsPath);
   const tools = Array.isArray(toolsData) ? toolsData : toolsData?.tools;
-  if (!Array.isArray(tools) || tools.length !== 50) fail(`Expected 50 tools; found ${Array.isArray(tools) ? tools.length : 'unsupported data'}`);
+  if (!Array.isArray(tools) || tools.length !== 75) fail(`Expected 75 tools; found ${Array.isArray(tools) ? tools.length : 'unsupported data'}`);
 }
 
 if (!sourceOnly) {
@@ -100,7 +100,7 @@ if (!sourceOnly) {
   if (await exists(toolsPath)) {
     const sourceTools = await readFile(toolsPath, 'utf8');
     const outputTools = await readFile(path.join(target, 'data', 'tools.json'), 'utf8').catch(() => '');
-    if (sha(sourceTools) !== sha(outputTools)) fail('The existing 50-tool data changed during the build');
+    if (sha(sourceTools) !== sha(outputTools)) fail('The existing 75-tool data changed during the build');
   }
 }
 

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "en:replace-with-your-article-slug",
+    "path": "content/articles/en/replace-with-your-article-slug.json",
+    "slug": "replace-with-your-article-slug",
+    "title": "Replace with your article title",
+    "status": "draft",
+    "language": "en",
+    "translationKey": "replace-with-your-article-slug",
+    "category": "artificial-intelligence",
+    "publishedAt": "2026-11-30",
+    "updatedAt": "2026-11-30",
+    "featured": false
+  }
+]

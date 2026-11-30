@@ -5,7 +5,7 @@ import { join, relative, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const packageRoot = resolve(new URL('..', import.meta.url).pathname);
-const fixture = await mkdtemp(join(tmpdir(), 'techshift-v505-'));
+const fixture = await mkdtemp(join(tmpdir(), 'techshift-v510-'));
 
 const write = async (path, content) => {
   const file = join(fixture, path);
@@ -24,7 +24,7 @@ const header = (locale, pagePath) => {
 
 const page = (locale, body, pagePath) => `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><title>Fixture</title><link rel="stylesheet" href="/assets/style.css"><link rel="canonical" href="https://techshiftdigital.com${pagePath}"><script src="/assets/site.js" defer></script></head><body>${header(locale, pagePath)}<main>${body}</main></body></html>`;
 
-const slugs = Array.from({ length: 50 }, (_value, index) => `tool-${String(index + 1).padStart(2, '0')}`);
+const slugs = Array.from({ length: 75 }, (_value, index) => `tool-${String(index + 1).padStart(2, '0')}`);
 for (const locale of Object.keys(prefixes)) {
   const prefix = prefixes[locale];
   const cards = slugs.map((slug, index) => {
@@ -82,7 +82,7 @@ try {
   run('qa/verify-agreed-site-fixes.mjs');
   const second = await snapshot();
   if (first !== second) throw new Error('Patcher is not idempotent');
-  console.log('Fixture test passed: 150 tool pages, 150 tool cards, all three locales, and idempotent output.');
+  console.log('Fixture test passed: 225 tool pages, 225 tool cards, all three locales, and idempotent output.');
 } finally {
   await rm(fixture, { recursive: true, force: true });
 }

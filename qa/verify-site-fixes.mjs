@@ -104,7 +104,7 @@ for (const file of htmlFiles) {
   if (countOf(html, /TSD:RESULT-LAYOUT:STYLE:START/g) !== 1) fail(`${relative} does not contain exactly one result-layout marker`);
   toolCounts[match[1] || 'en'] += 1;
 }
-for (const locale of Object.keys(toolCounts)) if (toolCounts[locale] !== 50) fail(`Expected 50 ${locale} tool pages; found ${toolCounts[locale]}`);
+for (const locale of Object.keys(toolCounts)) if (toolCounts[locale] !== 75) fail(`Expected 75 ${locale} tool pages; found ${toolCounts[locale]}`);
 
 for (const relative of ['index.html', 'es/index.html', 'pt-br/index.html']) {
   const file = path.join(target, relative);
@@ -119,4 +119,4 @@ if (problems.length) {
   if (problems.length > 100) console.error(`- …and ${problems.length - 100} more`);
   process.exit(1);
 }
-console.log('Focused site-fix verification passed: 166 original videos, 9 video pages, 150 tool pages, and 3 localized homepages.');
+console.log('Focused site-fix verification passed: 166 original videos, 9 video pages, 225 tool pages, and 3 localized homepages.');

@@ -1,21 +1,14 @@
-# Upload and deploy
+# Upload to GitHub
 
-1. Back up the current repository or create a branch.
-2. Extract this ZIP at the repository root.
-3. Upload everything inside the extracted folder to the repository root, preserving paths.
-4. Allow GitHub to replace the two matching production files. Do **not** delete any other repository files.
-5. Commit with: `Fix original YouTube thumbnails and video card metadata`
-6. Let Cloudflare run the existing build command (`npm run build`).
-7. After a successful build, the added verifier can be run locally or in CI:
+Do not upload only `dist`. Upload this complete repository so Cloudflare can rebuild articles from `content/articles/`.
 
-   ```bash
-   node qa/verify-video-thumbnail-fix.mjs dist
-   ```
+1. Back up or tag the current `main` branch.
+2. Review `DEPLOYMENT-v5.2.1.md` and `SECURITY.md`.
+3. Confirm that no GitHub or Turnstile secret appears in a tracked file.
+4. Replace the repository contents with this package.
+5. Run `npm run check && npm run build && npm run verify:dist && npm run build:admin`.
+6. Commit the complete v5.2.1 source and push once.
+7. Let the existing public Cloudflare project publish `dist`.
+8. Configure and deploy the admin project and Worker separately as documented.
 
-8. Check these pages in a private/incognito window so the previous video JavaScript is not cached:
-   - `/videos/`
-   - `/videos/ai/`
-   - `/videos/excel/`
-   - the same three paths under `/es/` and `/pt-br/`
-
-Expected result: all thumbnails are visible; every thumbnail, title and Watch link opens the matching YouTube video; no video card displays `undefined`; and the calculator/navigation changes from v5.0.5 remain unchanged.
+This package has not been deployed by Copilot.
