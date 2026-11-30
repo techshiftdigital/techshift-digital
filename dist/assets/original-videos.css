@@ -1,0 +1,33 @@
+/* TechShift Digital v5.0.4 — original YouTube library cards. */
+.original-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.25rem;
+}
+.original-video-card {
+  min-width: 0;
+  overflow: hidden;
+}
+.original-video-thumbnail-link {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.original-video-thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.original-video-title,
+.original-video-description {
+  overflow-wrap: anywhere;
+}
+.original-video-title a,
+.original-video-watch {
+  color: inherit;
+}
+.original-video-card[hidden] {
+  display: none !important;
+}

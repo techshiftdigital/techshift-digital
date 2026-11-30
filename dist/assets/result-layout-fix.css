@@ -1,0 +1,57 @@
+/* TechShift Digital v5.0.4 — keep calculator actions and results in normal flow. */
+.tool-actions,
+.calculator-actions,
+.form-actions,
+.button-row,
+.actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+.tool-result,
+.calculator-result,
+.result-box,
+.result-panel,
+.output-box,
+[data-result],
+[role="status"].result {
+  position: relative !important;
+  inset: auto !important;
+  float: none !important;
+  clear: both;
+  z-index: auto !important;
+  display: block;
+  flex: 0 0 100%;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto !important;
+  min-height: 0;
+  margin-block: 1rem;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.tool-result:empty,
+.calculator-result:empty,
+.result-box:empty,
+.result-panel:empty,
+.output-box:empty,
+[data-result]:empty {
+  min-height: 0;
+}
+
+.tool-result *,
+.calculator-result *,
+.result-box *,
+.result-panel *,
+.output-box *,
+[data-result] * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

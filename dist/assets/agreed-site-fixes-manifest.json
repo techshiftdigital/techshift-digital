@@ -1,0 +1,19 @@
+{
+  "release": "TechShift Digital v5.1.0",
+  "stylesheet": "/assets/agreed-site-fixes.css?v=20261112.2",
+  "htmlFiles": 280,
+  "toolDetailPages": {
+    "en": 75,
+    "es": 75,
+    "pt-br": 75
+  },
+  "resultOutputs": 225,
+  "languageMenus": 280,
+  "toolCards": 225,
+  "linkedToolTitles": 225,
+  "scope": [
+    "calculator result flow",
+    "compact accessible language selector alignment",
+    "tool title links matching existing action links"
+  ]
+}
