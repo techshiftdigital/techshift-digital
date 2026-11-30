@@ -52,7 +52,7 @@
   {
     "slug": "ratio-calculator",
     "name": {
-      "en": "Ratio simplifier",
+      "en": "Ratio calculator",
       "es": "Simplificador de razones",
       "pt-br": "Simplificador de proporções"
     },
@@ -849,5 +849,330 @@
     "formula": "value × source byte factor ÷ target byte factor",
     "example": "1 GB → 1,024 MB using binary units",
     "excel": "=CONVERT(A2,B2,C2)"
+  },
+  {
+    "slug": "percentage-difference-calculator",
+    "name": {
+      "en": "Percentage difference calculator",
+      "es": "Calculadora de diferencia porcentual",
+      "pt-br": "Calculadora de diferença percentual"
+    },
+    "category": "Math",
+    "operation": "percentageDifference",
+    "formula": "|A − B| ÷ ((|A| + |B|) ÷ 2) × 100",
+    "example": "80 and 100 → 22.22% difference",
+    "excel": "=ABS(A2-B2)/AVERAGE(ABS(A2),ABS(B2))"
+  },
+  {
+    "slug": "random-number-generator",
+    "name": {
+      "en": "Random number generator",
+      "es": "Generador de números aleatorios",
+      "pt-br": "Gerador de números aleatórios"
+    },
+    "category": "Math",
+    "operation": "randomNumber",
+    "formula": "uniform random integers from minimum to maximum",
+    "example": "1 to 10, count 3 → three random integers",
+    "excel": "=RANDBETWEEN(A2,B2)"
+  },
+  {
+    "slug": "countdown-calculator",
+    "name": {
+      "en": "Countdown calculator",
+      "es": "Calculadora de cuenta regresiva",
+      "pt-br": "Calculadora de contagem regressiva"
+    },
+    "category": "Date & time",
+    "operation": "countdown",
+    "formula": "target date and time − current date and time",
+    "example": "Future date → remaining days, hours and minutes",
+    "excel": "=A2-NOW()"
+  },
+  {
+    "slug": "electricity-cost-calculator",
+    "name": {
+      "en": "Electricity cost calculator",
+      "es": "Calculadora de costo de electricidad",
+      "pt-br": "Calculadora de custo de eletricidade"
+    },
+    "category": "Finance",
+    "operation": "electricityCost",
+    "formula": "watts ÷ 1,000 × hours per day × days × price per kWh",
+    "example": "1,000 W for 2 h/day over 30 days at 0.20/kWh → 12.00",
+    "excel": "=A2/1000*B2*C2*D2"
+  },
+  {
+    "slug": "weighted-average-calculator",
+    "name": {
+      "en": "Weighted average calculator",
+      "es": "Calculadora de promedio ponderado",
+      "pt-br": "Calculadora de média ponderada"
+    },
+    "category": "Math",
+    "operation": "weightedAverage",
+    "formula": "sum of value × weight ÷ sum of weights",
+    "example": "Values 80, 90 with weights 1, 2 → 86.67",
+    "excel": "=SUMPRODUCT(A2:A3,B2:B3)/SUM(B2:B3)"
+  },
+  {
+    "slug": "unit-price-calculator",
+    "name": {
+      "en": "Unit price calculator",
+      "es": "Calculadora de precio unitario",
+      "pt-br": "Calculadora de preço unitário"
+    },
+    "category": "Finance",
+    "operation": "unitPrice",
+    "formula": "total price ÷ quantity",
+    "example": "12.00 for 8 units → 1.50 per unit",
+    "excel": "=A2/B2"
+  },
+  {
+    "slug": "fuel-cost-calculator",
+    "name": {
+      "en": "Fuel cost calculator",
+      "es": "Calculadora de costo de combustible",
+      "pt-br": "Calculadora de custo de combustível"
+    },
+    "category": "Finance",
+    "operation": "fuelCost",
+    "formula": "distance ÷ efficiency × fuel price",
+    "example": "500 km at 12 km/L and 1.50/L → 62.50",
+    "excel": "=A2/B2*C2"
+  },
+  {
+    "slug": "roman-numeral-converter",
+    "name": {
+      "en": "Roman numeral converter",
+      "es": "Conversor de números romanos",
+      "pt-br": "Conversor de números romanos"
+    },
+    "category": "Conversion",
+    "operation": "romanNumeral",
+    "formula": "convert decimal numbers and Roman numerals using standard subtractive notation",
+    "example": "1994 ↔ MCMXCIV",
+    "excel": "=ROMAN(A2)"
+  },
+  {
+    "slug": "days-until-calculator",
+    "name": {
+      "en": "Days until calculator",
+      "es": "Calculadora de días restantes",
+      "pt-br": "Calculadora de dias restantes"
+    },
+    "category": "Date & time",
+    "operation": "daysUntil",
+    "formula": "target date − today",
+    "example": "A future date → whole calendar days remaining",
+    "excel": "=A2-TODAY()"
+  },
+  {
+    "slug": "average-median-mode-calculator",
+    "name": {
+      "en": "Average, median and mode calculator",
+      "es": "Calculadora de media, mediana y moda",
+      "pt-br": "Calculadora de média, mediana e moda"
+    },
+    "category": "Math",
+    "operation": "averageMedianMode",
+    "formula": "mean, middle sorted value and most frequent value",
+    "example": "1, 2, 2, 5 → mean 2.5; median 2; mode 2",
+    "excel": "=AVERAGE(A2:A5); =MEDIAN(A2:A5); =MODE.SNGL(A2:A5)"
+  },
+  {
+    "slug": "fraction-calculator",
+    "name": {
+      "en": "Fraction calculator",
+      "es": "Calculadora de fracciones",
+      "pt-br": "Calculadora de frações"
+    },
+    "category": "Math",
+    "operation": "fractionCalculator",
+    "formula": "add, subtract, multiply or divide two fractions, then simplify",
+    "example": "1/2 + 1/3 → 5/6",
+    "excel": "=(A2/B2)+(C2/D2)"
+  },
+  {
+    "slug": "scientific-notation-calculator",
+    "name": {
+      "en": "Scientific notation calculator",
+      "es": "Calculadora de notación científica",
+      "pt-br": "Calculadora de notação científica"
+    },
+    "category": "Math",
+    "operation": "scientificNotation",
+    "formula": "coefficient × 10^exponent",
+    "example": "123,000 → 1.23 × 10^5",
+    "excel": "=TEXT(A2,\"0.00E+00\")"
+  },
+  {
+    "slug": "meeting-cost-calculator",
+    "name": {
+      "en": "Meeting cost calculator",
+      "es": "Calculadora de costo de reuniones",
+      "pt-br": "Calculadora de custo de reuniões"
+    },
+    "category": "Finance",
+    "operation": "meetingCost",
+    "formula": "attendees × average hourly cost × duration in hours",
+    "example": "8 people at 50/hour for 90 minutes → 600",
+    "excel": "=A2*B2*C2/60"
+  },
+  {
+    "slug": "calorie-bmr-calculator",
+    "name": {
+      "en": "Calorie and BMR calculator",
+      "es": "Calculadora de calorías y TMB",
+      "pt-br": "Calculadora de calorias e TMB"
+    },
+    "category": "Health",
+    "operation": "bmr",
+    "formula": "Mifflin–St Jeor basal metabolic rate equation",
+    "example": "Uses weight, height, age and sex to estimate daily resting calories",
+    "excel": "=10*A2+6.25*B2-5*C2+D2"
+  },
+  {
+    "slug": "inflation-calculator",
+    "name": {
+      "en": "Inflation calculator",
+      "es": "Calculadora de inflación",
+      "pt-br": "Calculadora de inflação"
+    },
+    "category": "Finance",
+    "operation": "inflation",
+    "formula": "amount × ending index ÷ starting index",
+    "example": "100 at index 120 to index 150 → 125 equivalent value",
+    "excel": "=A2*C2/B2"
+  },
+  {
+    "slug": "pace-calculator",
+    "name": {
+      "en": "Pace calculator",
+      "es": "Calculadora de ritmo",
+      "pt-br": "Calculadora de ritmo"
+    },
+    "category": "Health",
+    "operation": "pace",
+    "formula": "elapsed time ÷ distance",
+    "example": "5 km in 25 minutes → 5:00 per km",
+    "excel": "=(B2*60+C2)/A2"
+  },
+  {
+    "slug": "qr-code-generator",
+    "name": {
+      "en": "QR code generator",
+      "es": "Generador de códigos QR",
+      "pt-br": "Gerador de códigos QR"
+    },
+    "category": "Developer",
+    "operation": "qrCode",
+    "formula": "encode the entered text or URL as a QR image",
+    "example": "https://example.com → scannable QR code",
+    "excel": "Not applicable"
+  },
+  {
+    "slug": "productivity-improvement-calculator",
+    "name": {
+      "en": "Productivity improvement calculator",
+      "es": "Calculadora de mejora de productividad",
+      "pt-br": "Calculadora de melhoria de produtividade"
+    },
+    "category": "Business",
+    "operation": "productivityImprovement",
+    "formula": "(old time − new time) ÷ old time × 100",
+    "example": "60 minutes reduced to 45 → 25% improvement",
+    "excel": "=(A2-B2)/A2"
+  },
+  {
+    "slug": "standard-deviation-calculator",
+    "name": {
+      "en": "Standard deviation calculator",
+      "es": "Calculadora de desviación estándar",
+      "pt-br": "Calculadora de desvio padrão"
+    },
+    "category": "Math",
+    "operation": "standardDeviation",
+    "formula": "square root of the average squared deviation from the mean",
+    "example": "2, 4, 4, 4, 5, 5, 7, 9 → population SD 2",
+    "excel": "=STDEV.P(A2:A9)"
+  },
+  {
+    "slug": "number-base-converter",
+    "name": {
+      "en": "Number base converter",
+      "es": "Conversor de bases numéricas",
+      "pt-br": "Conversor de bases numéricas"
+    },
+    "category": "Conversion",
+    "operation": "numberBase",
+    "formula": "parse the input in one base and express it in another base",
+    "example": "FF base 16 → 255 base 10",
+    "excel": "=DECIMAL(A2,B2)"
+  },
+  {
+    "slug": "password-strength-checker",
+    "name": {
+      "en": "Password strength checker",
+      "es": "Verificador de seguridad de contraseñas",
+      "pt-br": "Verificador de força de senha"
+    },
+    "category": "Security",
+    "operation": "passwordStrength",
+    "formula": "estimate strength from length and character variety",
+    "example": "Long mixed-character passphrases receive a stronger score",
+    "excel": "Not applicable"
+  },
+  {
+    "slug": "bmi-calculator",
+    "name": {
+      "en": "BMI calculator",
+      "es": "Calculadora de IMC",
+      "pt-br": "Calculadora de IMC"
+    },
+    "category": "Health",
+    "operation": "bmi",
+    "formula": "weight in kilograms ÷ height in metres squared",
+    "example": "70 kg and 1.75 m → BMI 22.86",
+    "excel": "=A2/(B2/100)^2"
+  },
+  {
+    "slug": "retirement-savings-calculator",
+    "name": {
+      "en": "Retirement savings calculator",
+      "es": "Calculadora de ahorro para la jubilación",
+      "pt-br": "Calculadora de poupança para aposentadoria"
+    },
+    "category": "Finance",
+    "operation": "retirementSavings",
+    "formula": "future value of current savings plus monthly contributions",
+    "example": "Current balance, monthly deposit, return and years → projected balance",
+    "excel": "=FV(C2/12,D2*12,-B2,-A2)"
+  },
+  {
+    "slug": "sip-calculator",
+    "name": {
+      "en": "SIP investment calculator",
+      "es": "Calculadora de inversión SIP",
+      "pt-br": "Calculadora de investimento SIP"
+    },
+    "category": "Finance",
+    "operation": "sip",
+    "formula": "monthly investment future value with compound returns",
+    "example": "Monthly contribution over years → estimated future value",
+    "excel": "=FV(B2/12,C2*12,-A2,0,1)"
+  },
+  {
+    "slug": "time-zone-converter",
+    "name": {
+      "en": "Time zone converter",
+      "es": "Conversor de zonas horarias",
+      "pt-br": "Conversor de fusos horários"
+    },
+    "category": "Date & time",
+    "operation": "timeZone",
+    "formula": "convert one instant between selected IANA time zones",
+    "example": "09:00 Asia/Karachi → corresponding time in Europe/London",
+    "excel": "Use UTC offsets appropriate to the date"
   }
 ]
