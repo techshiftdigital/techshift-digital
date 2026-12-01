@@ -3,6 +3,7 @@ import { EmailMessage } from 'cloudflare:email';
 const INDEX_PATH = 'content/articles-index.json';
 const ADMIN_ORIGIN = 'https://admin.techshiftdigital.com';
 const CONTACT_ORIGINS = new Set(['https://techshiftdigital.com', 'https://www.techshiftdigital.com']);
+const TURNSTILE_ACTION = 'contact';
 const slugOk = value => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value || '');
 const categories = new Set(['artificial-intelligence','microsoft-copilot','excel-productivity','cloud-enterprise-technology','technology-tutorials']);
 const languages = new Set(['en','es','pt-BR']);
@@ -168,6 +169,32 @@ function requireContactOrigin(request) {
   const origin = request.headers.get('Origin');
   if (!origin || !CONTACT_ORIGINS.has(origin)) throw new Response('Origin not allowed.', {status:403});
 }
+function turnstileHostnames(env) {
+  return new Set(String(env.TURNSTILE_HOSTNAMES || '').split(',').map(value => value.trim().toLowerCase()).filter(Boolean));
+}
+async function verifyTurnstile(request, env, token) {
+  const expectedHostnames = turnstileHostnames(env);
+  const secret = String(env.TURNSTILE_SECRET_KEY || '');
+  if (!secret || secret.startsWith('REPLACE_') || expectedHostnames.size === 0) {
+    throw new Response(JSON.stringify({error:'Turnstile is not configured.', code:'not_configured'}), {status:503, headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
+  }
+  if (typeof token !== 'string' || token.length === 0 || token.length > 2048) return false;
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  let checked;
+  try {
+    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method:'POST',
+      headers:{'content-type':'application/x-www-form-urlencoded'},
+      signal:AbortSignal.timeout(10_000),
+      body:new URLSearchParams({secret, response:token, remoteip:ip})
+    });
+    if (!response.ok) throw new Error(`siteverify ${response.status}`);
+    checked = await response.json();
+  } catch {
+    throw new Response(JSON.stringify({error:'The security service is temporarily unavailable.', code:'service_unavailable'}), {status:503, headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
+  }
+  return checked.success === true && checked.action === TURNSTILE_ACTION && expectedHostnames.has(String(checked.hostname || '').toLowerCase());
+}
 async function createBlob(env, value, encoding = 'utf-8') {
   const content = encoding === 'base64' ? bytesToBase64(value) : value;
   const blob = await github(env, '/git/blobs', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({content, encoding})});
@@ -237,12 +264,9 @@ async function contact(request, env) {
   const body = await request.json().catch(() => null);
   if (!body) return json({error:'Invalid request.', code:'invalid_request'}, 400);
   if (body.company) return json({ok:true});
-  const name = cleanText(body.name, 100), email = cleanText(body.email, 200), subject = cleanText(body.subject, 100), message = cleanText(body.message, 5000), token = cleanText(body['cf-turnstile-response'], 3000);
+  const name = cleanText(body.name, 100), email = cleanText(body.email, 200), subject = cleanText(body.subject, 100), message = cleanText(body.message, 5000), token = cleanText(body['cf-turnstile-response'], 2049);
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 20) return json({error:'Complete all required fields.', code:'validation_failed'}, 400);
-  const ip = request.headers.get('CF-Connecting-IP') || '';
-  const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {method:'POST', headers:{'content-type':'application/x-www-form-urlencoded'}, body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY || '', response:token, remoteip:ip})});
-  const checked = await verify.json();
-  if (!checked.success) return json({error:'Security check failed.', code:'turnstile_failed'}, 400);
+  if (!await verifyTurnstile(request, env, token)) return json({error:'Security check failed.', code:'turnstile_failed'}, 400);
   if (!env.CONTACT_EMAIL || !env.CONTACT_TO || String(env.CONTACT_TO).startsWith('REPLACE_') || !env.CONTACT_FROM) return json({error:'Contact delivery is not configured.', code:'not_configured'}, 503);
   const reference = `ts-${crypto.randomUUID()}`;
   const raw = [`From: TechShift Website <${cleanHeader(env.CONTACT_FROM)}>`,`To: ${cleanHeader(env.CONTACT_TO)}`,`Reply-To: ${cleanHeader(email)}`,`Subject: [TechShift Contact] ${cleanHeader(subject)}`,`Message-ID: <${crypto.randomUUID()}@techshiftdigital.com>`,'MIME-Version: 1.0','Content-Type: text/plain; charset="UTF-8"','',`Name: ${name}`,`Email: ${email}`,`Subject: ${subject}`,'',message,'',`Reference: ${reference}`].join('\r\n');
