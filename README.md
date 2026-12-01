@@ -39,3 +39,4 @@ The dry-run downloads `wrangler@4.55.0` through `npx` on first use.
 Start with `DEPLOYMENT-v5.2.1.md`. Do not deploy the public site, dashboard, or Worker until all placeholders are replaced and `STAGING-CHECKLIST-v5.2.1.md` passes.
 
 This archive has not been deployed and contains no GitHub token, Turnstile secret, draft content in the public build, or live owner configuration.
+Production deployment refresh - TechShift Digital v5.2.1
