@@ -9,11 +9,11 @@
     "excel": "videos-excel.json"
   },
   "counts": {
-    "ai": 94,
-    "excel": 72,
-    "total": 166,
-    "AI": 94,
-    "Excel": 72
+    "ai": 115,
+    "excel": 81,
+    "total": 196,
+    "AI": 115,
+    "Excel": 81
   },
-  "uniqueVideoCount": 166
+  "uniqueVideoCount": 196
 }

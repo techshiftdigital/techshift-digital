@@ -2,7 +2,7 @@
   {
     "id": "video-366a6e7461586b35445963",
     "title": "10 Excel Skills Used Daily at Work | Job Interview Prep in 5 Minutes (Part 4)",
-    "description": "Want to improve your Excel skills for work or prepare for an Excel job interview? Learn 10 MORE practical Excel skills in just 5 minutes!",
+    "description": "Want to improve your Excel skills for work or prepare for an Excel job interview? Learn 10 MORE practical Excel skills in just 5 minutes! Welcome to Part 4 of our Excel Skills Used Daily at Work series. In this beginner-friendly Microsoft Excel tutorial, we'll demonstrate 10 useful Excel formulas…",
     "category": "Excel",
     "url": "https://www.youtube.com/watch?v=6jntaXk5DYc",
     "videoId": "6jntaXk5DYc",
@@ -15,7 +15,7 @@
   {
     "id": "video-547159426b464e5f706e51",
     "title": "10 Excel Skills Used Daily at Work | Job Interview Prep in 5 Minutes (Part 3)",
-    "description": "Want to improve your Excel skills for work or prepare for an Excel job interview? Learn 10 MORE essential Excel skills in just 5 minutes!",
+    "description": "Want to improve your Excel skills for work or prepare for an Excel job interview? Learn 10 MORE essential Excel skills in just 5 minutes! Welcome to Part 3 of our Excel Skills Used Daily at Work series. In this practical Microsoft Excel tutorial, we'll demonstrate 10 beginner-friendly Excel formulas…",
     "category": "Excel",
     "url": "https://www.youtube.com/watch?v=TqYBkFN_pnQ",
     "videoId": "TqYBkFN_pnQ",
@@ -28,7 +28,7 @@
   {
     "id": "video-7551387873497579354a49",
     "title": "Sorting in Excel #techshift #excel #exceltips",
-    "description": "Sorting in Excel #techshift #excel #exceltips",
+    "description": "Sorting in Excel",
     "category": "Excel",
     "url": "https://www.youtube.com/watch?v=uQ8xsIuy5JI",
     "videoId": "uQ8xsIuy5JI",
@@ -41,7 +41,7 @@
   {
     "id": "video-395a6b4e6e72616d334d51",
     "title": "10 Excel Skills Used Daily at Work | Job Interview Prep in 5 Minutes (Part 2)",
-    "description": "Want to improve your Excel skills for work or prepare for an Excel job interview? Learn 10 MORE essential Excel skills in just 5 minutes\\!",
+    "description": "Want to improve your Excel skills for work or prepare for an Excel job interview? Learn 10 MORE essential Excel skills in just 5 minutes\\! Welcome to Part 2 of our practical Excel tutorial series, where we demonstrate everyday Excel formulas, shortcuts, and productivity tricks using fictional employee…",
     "category": "Excel",
     "url": "https://www.youtube.com/watch?v=9ZkNnram3MQ",
     "videoId": "9ZkNnram3MQ",
@@ -54,7 +54,7 @@
   {
     "id": "video-52634e6858353174685751",
     "title": "10 Excel Skills Used Daily at Work | Job Interview Prep in 5 Minutes | Excel Hack",
-    "description": "Preparing for an Excel job interview? Or want to improve your Excel skills for everyday office work? Learn 10 essential Excel skills in just 5 minutes\\!",
+    "description": "Preparing for an Excel job interview? Or want to improve your Excel skills for everyday office work? Learn 10 essential Excel skills in just 5 minutes\\! In this practical Microsoft Excel tutorial, we'll use a fictional employee sales report to demonstrate commonly used Excel formulas and features that…",
     "category": "Excel",
     "url": "https://www.youtube.com/watch?v=RcNhX51thWQ",
     "videoId": "RcNhX51thWQ",
@@ -80,7 +80,7 @@
   {
     "id": "video-4431756b61714548723238",
     "title": "IFERROR vs IFNA in Excel: Fix Formula Errors in 3 Minutes",
-    "description": "Getting #N/A, #DIV/0!, or #VALUE! errors in Excel? Learn how to handle formula errors using IFERROR and IFNA in just 3 minutes! Both functions help manage Excel errors, but there's one important difference:",
+    "description": "Getting #N/A, #DIV/0!, or #VALUE! errors in Excel? Learn how to handle formula errors using IFERROR and IFNA in just 3 minutes! Both functions help manage Excel errors, but there's one important difference: ✅ IFERROR handles all standard Excel formula errors. ✅ IFNA handles only #N/A errors. In this…",
     "category": "Excel",
     "url": "https://www.youtube.com/watch?v=D1ukaqEHr28",
     "videoId": "D1ukaqEHr28",
@@ -89,19 +89,6 @@
     "createdAt": "2026-11-06T07:17:57+00:00",
     "privacy": "Public",
     "originalDescription": "Getting #N/A, #DIV/0!, or #VALUE! errors in Excel? Learn how to handle formula errors using IFERROR and IFNA in just 3 minutes!\n\nBoth functions help manage Excel errors, but there's one important difference:\n\n✅ IFERROR handles all standard Excel formula errors.\n✅ IFNA handles only #N/A errors.\n\nIn this practical Excel tutorial, we'll use a fictional sales report to demonstrate how these functions work and when to use each one.\n\n📊 WHAT YOU'LL LEARN\n\n✅ How to use IFERROR in Excel\n✅ How to use IFNA in Excel\n✅ The difference between IFERROR and IFNA\n✅ How to handle #DIV/0! errors\n✅ How to handle #N/A errors\n✅ How to manage #VALUE! errors\n✅ Why hiding every formula error can be risky\n✅ How formulas respond when input values change\n\n🔍 FORMULAS USED\n\nIFERROR:\n=IFERROR(C2/D2,\"Check Data\")\n\nIFNA:\n=IFNA(C2/D2,\"Not Available\")\n\n💡 QUICK EXPERIMENT\n\nWe'll change the sales data to create different types of Excel errors.\n\nWatch how IFERROR replaces every error with a custom message, while IFNA only handles #N/A.\n\n⚠️ IMPORTANT\n\nIFERROR and IFNA do not repair incorrect data or broken calculations. They control what appears when a formula returns an error.\n\nUse IFERROR when you want to handle different types of formula errors.\n\nUse IFNA when you specifically want to handle #N/A while keeping other errors visible.\n\n🚀 ABOUT TECHSHIFT\n\nTechShift shares practical tutorials covering:\n\n• Microsoft Excel\n• Excel formulas and functions\n• Microsoft Copilot\n• AI tools and automation\n• Workplace productivity\n\nSubscribe for more quick Excel tutorials and practical technology tips!\n\n#Excel #IFERROR #IFNA"
-  },
-  {
-    "id": "video-7a345f4c644c7872336755",
-    "title": "Copilot Magic: Find & Fix Hidden Excel Errors with AI",
-    "description": "Use Copilot in Excel to find and fix a hidden spreadsheet issue, even when there are no obvious formula errors. In this practical Excel AI tutorial, we put Microsoft Copilot to the test with a fictional software pricing sheet. The calculations look correct, but a hard-coded support cost may cause problems…",
-    "category": "Excel",
-    "url": "https://youtu.be/GHU0eggTD08",
-    "videoId": "GHU0eggTD08",
-    "durationSeconds": 391,
-    "publishedAt": "2026-11-04T04:52:33+00:00",
-    "createdAt": "2026-11-04T04:44:22+00:00",
-    "privacy": "Public",
-    "originalDescription": "What if AI could uncover hidden Excel problems and help fix them automatically? ✨\n\nWelcome to Copilot Magic!\n\nIn this practical Microsoft Copilot in Excel tutorial, we demonstrate how AI can identify potential spreadsheet issues that are easy to miss during manual reviews.\n\nOur fictional software pricing sheet looks perfectly correct. There are no broken formulas or obvious Excel errors.\n\nBut there's a hidden problem!\n\nThe License Cost updates automatically when the number of licenses changes, while the Support Cost remains fixed.\n\nCan Microsoft Copilot spot this inconsistency and help us fix it?\n\n🔍 WHAT YOU'LL LEARN\n\n✅ How to use Copilot to review Excel spreadsheets\n✅ How AI can identify hidden calculation issues\n✅ How to detect hard-coded values that may cause problems\n✅ How to investigate spreadsheet logic inconsistencies\n✅ How to use Copilot to help correct Excel formulas\n✅ How to verify the changes by testing different inputs\n\n✨ COPILOT MAGIC IN ACTION\n\nWatch how we:\n\n1. Ask Copilot to investigate the spreadsheet.\n2. Identify a potential issue with Support Cost.\n3. Test what happens when license quantities change.\n4. Establish the correct business rule.\n5. Let Copilot help update the formulas.\n6. Verify that the calculations respond correctly.\n\n💡 COPILOT PROMPT\n\nReview this pricing sheet and identify any potential issues with the formulas or calculations. Pay particular attention to values that may not update correctly when the input data changes.\n\n🛠️ FIXING PROMPT\n\nUpdate Support Cost so that it is calculated as 4 percent of License Cost for every product, and update the affected calculations.\n\n⚠️ IMPORTANT\n\nA fixed value isn't necessarily incorrect. In this fictional example, we establish a 4% support-cost rule before making changes.\n\nAlways review AI-generated recommendations and verify spreadsheet calculations before using them for business decisions.\n\nAll product names and pricing figures are fictional.\n\n🚀 WORK SMARTER WITH TECHSHIFT\n\nSubscribe to TechShift for practical tutorials covering:\n\n• Microsoft Copilot\n• AI in Excel\n• Excel formulas and automation\n• AI productivity tools\n• Workplace technology\n\nDiscover how AI can help you work smarter, identify potential mistakes, and improve spreadsheet accuracy.\n\n#CopilotInExcel #ExcelAI #MicrosoftCopilot"
   },
   {
     "id": "video-5462305a6b686b55397663",
@@ -117,13 +104,26 @@
     "originalDescription": "Trying to count your Excel entries but getting fewer results than expected? Learn the difference between COUNT and COUNTA in approximately 3 minutes.\n\nIn this practical Excel tutorial, we use a fictional order tracker to show why the same column returns 7 with COUNT and 9 with COUNTA, and why both answers are correct.\n\nYou’ll learn: \n ✅ What COUNT includes and ignores\n ✅ How COUNTA counts non-empty cells\n ✅ Why order IDs containing digits are still text\n ✅ What happens when you replace text with a number\n ✅ How filling an empty cell changes both results\n ✅ Why a space can affect your COUNTA result\n\nFormulas used:\n\n=COUNT(E2:E12)\n\n=COUNTA(E2:E12)\n\nThe simple rule: COUNT = Count cells containing numbers. COUNTA = Count non-empty cells.\n\nFollow along with the live experiment: change “Pending” to 500, then enter 350 into an empty cell and watch the results update.\n\nSubscribe to TechShift for practical Excel tutorials, Microsoft Copilot demonstrations, and workplace productivity tips.\n\n#Excel #COUNT #COUNTA #ExcelTutorial"
   },
   {
-    "id": "video-7a345f4c644c7872336755",
+    "id": "video-7a345f4c644c7872336755-2",
     "title": "Copilot Finds & Fix Issues in Excel",
-    "description": "Use Copilot in Excel to find and fix a hidden spreadsheet issue, even when there are no obvious formula errors. In this practical Excel AI tutorial, we put Microsoft Copilot to the test with a fictional software pricing sheet. The calculations look correct, but a hard-coded support cost may cause problems…",
+    "description": "Use Copilot in Excel to find and fix a hidden spreadsheet issue, even when there are no obvious formula errors. In this practical Excel AI tutorial, we put Microsoft Copilot to the test with a fictional software pricing sheet. The calculations look correct, but a hard-coded support cost may cause…",
     "category": "Excel",
     "url": "https://www.youtube.com/watch?v=z4_LdLxr3gU",
     "videoId": "z4_LdLxr3gU",
     "durationSeconds": 422,
+    "publishedAt": "2026-11-02T08:00:06+00:00",
+    "createdAt": "2026-11-02T06:16:25+00:00",
+    "privacy": "Public",
+    "originalDescription": "Use Copilot in Excel to find and fix a hidden spreadsheet issue, even when there are no obvious formula errors.\n\nIn this practical Excel AI tutorial, we put Microsoft Copilot to the test with a fictional software pricing sheet. The calculations look correct, but a hard-coded support cost may cause problems when the number of licenses changes.\n\nCan Copilot identify the issue without being told which column to check? And can it help fix the workbook once we confirm the pricing rule?\n\nIn this video, you’ll see how to: • Ask Copilot to review an existing Excel spreadsheet\n • Investigate hard-coded values and formula inconsistencies\n • Test a potential issue by changing an input\n • Confirm the business rule before accepting an AI correction\n • Use Copilot to help update formulas\n • Check that the corrected calculations respond automatically\n\nPrompt used to inspect the sheet: “Review this pricing sheet and identify any potential issues with the formulas or calculations. Pay particular attention to values that may not update correctly when the input data changes.”\n\nPrompt used to make the correction: “Update Support Cost so that it is calculated as 4 percent of License Cost for every product, and update the affected calculations.”\n\nA fixed value is not automatically an error. In this fictional example, we establish a 4% support-cost rule before asking Copilot to make changes.\n\nAll product names and pricing figures are fictional demonstration data.\n\nSubscribe to TechShift for practical Excel tutorials, Microsoft Copilot demonstrations, AI tools, and workplace productivity tips.\n\n#CopilotInExcel #ExcelAI #MicrosoftCopilot #fix"
+  },
+  {
+    "id": "video-7a345f4c644c7872336755",
+    "title": "Copilot Magic: Find & Fix Hidden Excel Errors with AI",
+    "description": "Use Copilot in Excel to find and fix a hidden spreadsheet issue, even when there are no obvious formula errors. In this practical Excel AI tutorial, we put Microsoft Copilot to the test with a fictional software pricing sheet. The calculations look correct, but a hard-coded support cost may cause problems…",
+    "category": "Excel",
+    "url": "https://youtu.be/GHU0eggTD08",
+    "videoId": "GHU0eggTD08",
+    "durationSeconds": 375,
     "publishedAt": "2026-11-02T08:00:06+00:00",
     "createdAt": "2026-11-02T06:16:25+00:00",
     "privacy": "Public",
@@ -409,7 +409,7 @@
     "category": "Excel",
     "url": "https://www.youtube.com/watch?v=JvytEiCOLZU",
     "videoId": "JvytEiCOLZU",
-    "durationSeconds": 181,
+    "durationSeconds": 180,
     "publishedAt": "2026-10-13T07:10:22+00:00",
     "createdAt": "2026-10-13T07:07:10+00:00",
     "privacy": "Public",
@@ -890,7 +890,7 @@
     "category": "Excel",
     "url": "https://www.youtube.com/watch?v=mDql9ZupVJM",
     "videoId": "mDql9ZupVJM",
-    "durationSeconds": 289,
+    "durationSeconds": 288,
     "publishedAt": "2026-09-28T07:27:34+00:00",
     "createdAt": "2026-09-28T07:25:42+00:00",
     "privacy": "Public",

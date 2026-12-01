@@ -2,7 +2,7 @@
   {
     "id": "video-46303572305f4353636863",
     "title": "AI Threatened Blackmail in a Test.",
-    "description": "An AI model produced a blackmail threat in a simulated company. No real person was blackmailed in the experiment. So what did the test reveal, and what would be a step too far to claim?",
+    "description": "An AI model produced a blackmail threat in a simulated company. No real person was blackmailed in the experiment. So what did the test reveal, and what would be a step too far to claim? This original TechShift explainer, inspired by a DW Documentary, separates reported real-world harm from behavior in…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=F05r0_CSchc",
     "videoId": "F05r0_CSchc",
@@ -28,7 +28,7 @@
   {
     "id": "video-74564971766337584a7030",
     "title": "AI Subscription vs API: Why Are You Paying Twice?",
-    "description": "Already paying for an AI subscription and wondering why the API has its own bill? The two charges usually cover different jobs: a workspace for people and model requests from software. This TechShift guide shows when to buy one, both, or neither paid option.",
+    "description": "Already paying for an AI subscription and wondering why the API has its own bill? The two charges usually cover different jobs: a workspace for people and model requests from software. This TechShift guide shows when to buy one, both, or neither paid option. Follow a fictional 10,000-ticket workload from…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=tVIqvc7XJp0",
     "videoId": "tVIqvc7XJp0",
@@ -54,7 +54,7 @@
   {
     "id": "video-51336b364b41535277546b",
     "title": "The Thanksgiving AI Warning: Why Are the Labs Still Racing?",
-    "description": "On Thanksgiving, AI safety researcher Nikola Jurkovic shared a personal letter warning about the possibility of severe harm from advanced AI. The letter was a personal risk assessment, not an industry forecast or a countdown.",
+    "description": "On Thanksgiving, AI safety researcher Nikola Jurkovic shared a personal letter warning about the possibility of severe harm from advanced AI. The letter was a personal risk assessment, not an industry forecast or a countdown. This TechShift explainer asks why frontier AI labs keep racing even as…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=Q3k6KASRwTk",
     "videoId": "Q3k6KASRwTk",
@@ -67,7 +67,7 @@
   {
     "id": "video-717839477a6170557a3851",
     "title": "Gemini 4 Hydrogen vs Neon vs Carbon: Save $500 on the Same 100 AI Workflows",
-    "description": "One hundred identical AI workflows can cost about $300 with Gemini 4 Hydrogen, $600 with Neon or $800 with Carbon in this illustrative scenario. The calculation assumes each run processes one million input tokens and generates two hundred thousand output tokens, using standard API rates after December 1.",
+    "description": "One hundred identical AI workflows can cost about $300 with Gemini 4 Hydrogen, $600 with Neon or $800 with Carbon in this illustrative scenario. The calculation assumes each run processes one million input tokens and generates two hundred thousand output tokens, using standard API rates after December 1.…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=qx9GzapUz8Q",
     "videoId": "qx9GzapUz8Q",
@@ -80,7 +80,7 @@
   {
     "id": "video-71726f735f566141456a4d",
     "title": "Claude Pro vs Max vs Ultra: Is $200 Really Worth It?",
-    "description": "Claude Pro costs $20 per month, Max costs $100 and Ultra costs $200. But the plans mainly differ in included usage capacity, session limits, API credits and priority access, not in whether Claude suddenly becomes smarter.",
+    "description": "Claude Pro costs $20 per month, Max costs $100 and Ultra costs $200. But the plans mainly differ in included usage capacity, session limits, API credits and priority access, not in whether Claude suddenly becomes smarter. This TechShift video compares Pro, Max and Ultra, explains the 1x, 5x and 10x usage…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=qros_VaAEjM",
     "videoId": "qros_VaAEjM",
@@ -106,7 +106,7 @@
   {
     "id": "video-4e442d4c71574b59353145",
     "title": "Microsoft Copilot Cowork: Why This Is Much More Than Chat",
-    "description": "Microsoft Copilot Cowork changes the workplace AI interaction from asking for an answer to delegating a multi-step project. Cowork can plan work, use eligible frontier models, run specialized subagents in parallel, use Microsoft 365 context through Work IQ and assemble finished deliverables.",
+    "description": "Microsoft Copilot Cowork changes the workplace AI interaction from asking for an answer to delegating a multi-step project. Cowork can plan work, use eligible frontier models, run specialized subagents in parallel, use Microsoft 365 context through Work IQ and assemble finished deliverables. This…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=ND-LqWKY51E",
     "videoId": "ND-LqWKY51E",
@@ -119,7 +119,7 @@
   {
     "id": "video-326e73356c3075514b676b",
     "title": "Claude: Cut a $12,000 AI Bill to $5,280",
-    "description": "Your company has 10 Claude Team users. Put all 10 on Premium and, using annual list pricing, the bill reaches:",
+    "description": "Your company has 10 Claude Team users. Put all 10 on Premium and, using annual list pricing, the bill reaches: $1,000/month → $12,000/year But what if only three employees actually need Premium-level capacity? A mixed allocation could look like: 7 Standard seats × $20 = $140/month 3 Premium seats × $100…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=2ns5l0uQKgk",
     "videoId": "2ns5l0uQKgk",
@@ -132,7 +132,7 @@
   {
     "id": "video-726177705a6e454b542d73",
     "title": "Claude Fable 5.2 vs Mythos 5.2: Same AI, Different Rules",
-    "description": "Anthropic has launched **Claude Fable 5.2 and Claude Mythos 5.2**. But here's the interesting part:",
+    "description": "Anthropic has launched **Claude Fable 5.2 and Claude Mythos 5.2**. But here's the interesting part: **They're essentially the same underlying AI model.** So why release two versions? Because Anthropic is introducing another dimension to frontier AI: **Permission.** 🔵 **Claude Fable 5.2** Designed for…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=rawpZnEKT-s",
     "videoId": "rawpZnEKT-s",
@@ -145,7 +145,7 @@
   {
     "id": "video-5369716647506f41753451",
     "title": "Google Gemini 4 Neon: 3X Faster Without Losing Intelligence?",
-    "description": "Google has launched Gemini 4 Neon, and the interesting story isn't simply another new AI model. The promise is serious AI reasoning with dramatically better speed and economics.",
+    "description": "Google has launched Gemini 4 Neon, and the interesting story isn't simply another new AI model. The promise is serious AI reasoning with dramatically better speed and economics. Google positions Neon between the faster everyday Gemini 4 Hydrogen and heavyweight Gemini 4 Carbon, targeting frequent complex…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=SiqfGPoAu4Q",
     "videoId": "SiqfGPoAu4Q",
@@ -158,7 +158,7 @@
   {
     "id": "video-71414164434d51735a3234",
     "title": "10 AI Skills You MUST Know for Work & Job Interviews | Part 1",
-    "description": "Can you confidently explain the most important AI concepts in a job interview? AI is quickly becoming a workplace skill, just like Excel, PowerPoint and email.",
+    "description": "Can you confidently explain the most important AI concepts in a job interview? AI is quickly becoming a workplace skill, just like Excel, PowerPoint and email. In Part 1 of this TechShift AI Skills series, you'll learn 10 essential AI fundamentals you should understand for daily work, career development…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=qAAdCMQsZ24",
     "videoId": "qAAdCMQsZ24",
@@ -171,7 +171,7 @@
   {
     "id": "video-79777563773844352d4d41",
     "title": "AI Can Now Join Your Meetings and Work While You Talk - Claude Meeting",
-    "description": "What happens when AI stops waiting for your meeting to end and actually joins the conversation? Claude Meetings introduces a new workplace model where Claude can appear as a visible meeting participant and help while people are still talking.",
+    "description": "What happens when AI stops waiting for your meeting to end and actually joins the conversation? Claude Meetings introduces a new workplace model where Claude can appear as a visible meeting participant and help while people are still talking. Instead of simply generating a summary afterward, meeting AI…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=ywucw8D5-MA",
     "videoId": "ywucw8D5-MA",
@@ -184,7 +184,7 @@
   {
     "id": "video-626835436443366f474149",
     "title": "Beyond Starlink: China’s Guowang and the Future of Military AI",
-    "description": "China is building a massive state-backed satellite network called Guowang, with filings covering 12,992 satellites in low-Earth orbit. As of mid-November 2026, independent trackers count roughly 240 active Guowang satellites, meaning the constellation is still at an early stage of deployment.",
+    "description": "China is building a massive state-backed satellite network called Guowang, with filings covering 12,992 satellites in low-Earth orbit. As of mid-November 2026, independent trackers count roughly 240 active Guowang satellites, meaning the constellation is still at an early stage of deployment. But what…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=bh5CdC6oGAI",
     "videoId": "bh5CdC6oGAI",
@@ -196,8 +196,8 @@
   },
   {
     "id": "video-4e3949576c5430766b7930",
-    "title": "November is officially model retirement season. ⚰️ Codex-mini checks out today. The o-series follow",
-    "description": "November is officially model retirement season. ⚰️ Codex-mini checks out today. The o-series follows on November 19. Sonnet 4.5 takes its final bow on November 30. And GPT-5 is next, retiring on December 11.",
+    "title": "November is officially model retirement season. ⚰️\n\nCodex-mini checks out today.\nThe o-series follow",
+    "description": "November is officially model retirement season. ⚰️ Codex-mini checks out today. The o-series follows on November 19. Sonnet 4.5 takes its final bow on November 30. And GPT-5 is next, retiring on December 11. Your code might still be running. Your model might not be. Better have a backup. 💀",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=N9IWlT0vky0",
     "videoId": "N9IWlT0vky0",
@@ -210,7 +210,7 @@
   {
     "id": "video-716255483763796e457763",
     "title": "6 Mysteries Humans Couldn’t Solve. Can AI Finally Crack Them?",
-    "description": "What if AI’s biggest contribution isn't writing emails, generating images or answering questions? What if it helps humanity attack mysteries that have resisted us for centuries, or even thousands of years?",
+    "description": "What if AI’s biggest contribution isn't writing emails, generating images or answering questions? What if it helps humanity attack mysteries that have resisted us for centuries, or even thousands of years? In this TechShift video, we explore six extraordinary mysteries where artificial intelligence is…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=qbUH7cynEwc",
     "videoId": "qbUH7cynEwc",
@@ -223,7 +223,7 @@
   {
     "id": "video-4a6d7244756d4b54717a67",
     "title": "Microsoft 365 Went Down: Did AI Cause It, and Does Microsoft Owe You Money?",
-    "description": "Microsoft 365 suffered a major outage affecting services including Outlook, Teams and Copilot. But here's something many business customers may not realize:",
+    "description": "Microsoft 365 suffered a major outage affecting services including Outlook, Teams and Copilot. But here's something many business customers may not realize: Microsoft may owe your organization a service credit, and it isn't automatically applied. In this video, we answer four questions: 🔴 What actually…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=JmrDumKTqzg",
     "videoId": "JmrDumKTqzg",
@@ -262,7 +262,7 @@
   {
     "id": "video-3431337a557979366f594d",
     "title": "No Data Centers, No AI Boom?",
-    "description": "America’s AI boom has a new bottleneck, and it isn’t necessarily GPUs. It may be permission to build.",
+    "description": "America’s AI boom has a new bottleneck, and it isn’t necessarily GPUs. It may be permission to build. During the 2026 U.S. midterms, 41 data-center-related ballot measures came before voters across 10 states. Voters backed restrictions or rejected pro-development measures in essentially every contest…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=413zUyy6oYM",
     "videoId": "413zUyy6oYM",
@@ -280,10 +280,10 @@
     "url": "https://youtu.be/VrkF8S85Sxw",
     "videoId": "VrkF8S85Sxw",
     "durationSeconds": 360,
-    "publishedAt": "2026-11-04T03:25:53+00:00",
-    "createdAt": "2026-11-04T03:21:47+00:00",
+    "publishedAt": null,
+    "createdAt": "2026-11-04T05:53:58+00:00",
     "privacy": "Public",
-    "originalDescription": "Elon Musk says“saving money for the distant future is pointless with the advent of super intelligent abundance.” The idea is based on a bold prediction: AI, robotics and energy could eventually make goods and services so abundant that traditional concepts of work, income, retirement and even money become less important.\n\nBut what would actually have to happen for that future to become reality?\n\nIn this TechShift video, we break down the complete argument:\n\n🤖 AI + Robotics: Increasingly capable AI could automate intellectual work while robots take on more physical production and services.\n\n🏭 Massive Productivity: Automated factories, agriculture, logistics and services could dramatically increase the supply of goods.\n\n📉 Lower Costs: If supply grows sufficiently, essentials such as food, transportation, education and some services could become much cheaper.\n\n🌍 The Abundance Economy: Elon Musk has described a possible future with “no scarcity of goods and services,” where people have access to better healthcare and can learn almost anything for free.\n\nBut there are major unanswered questions.\n\nWho owns the robots and AI systems?\n\nHigh productivity does not automatically guarantee equal access. An economy could become extraordinarily productive while wealth and ownership remain concentrated.\n\nAnd then there is the transition problem.\n\nJobs could be disrupted before new economic systems are ready. Housing, healthcare, energy and other essentials could remain expensive. Markets could remain volatile, and households would still face emergencies.\n\nThat is why the practical conclusion of this video is NOT “stop saving.”\n\nElon Musk himself attached an important condition to the prediction. When discussing retirement, the reported wording was:“If any of the things that we’ve said are true, saving for retirement will be irrelevant.”\n\nUntil that future actually exists, current financial obligations remain real.\n\nFive ways to stay resilient\n\n✅ Maintain an emergency fund\n ✅ Keep diversified long-term investments\n ✅ Develop skills that complement AI and automation\n ✅ Protect major risks with appropriate insurance\n ✅ Keep debt and fixed obligations manageable\n\nThe future may eventually reduce our dependence on money.\n\nBut it has not eliminated the need to prepare for the future today.\n\n⚠️ Disclaimer: This video discusses an AI/economic prediction and possible future scenarios. It is for educational purposes and is not personalized financial or investment advice.\n\n💬 What do you think? If AI makes goods dramatically cheaper, what will remain scarce enough to keep money important: housing, land, energy, human expertise, or access to technology?\n\n👍 Subscribe to TechShift for practical videos about AI, Microsoft Copilot, AI agents, cloud AI, infrastructure and the future of technology."
+    "originalDescription": "Elon Musk says saving money for the distant future is pointless with the advent of super intelligent abundance. The idea is based on a bold prediction: AI, robotics and energy could eventually make goods and services so abundant that traditional concepts of work, income, retirement and even money become less important. But what would actually have to happen for that future to become reality?"
   },
   {
     "id": "video-4849344c41335079456e73",
@@ -293,7 +293,7 @@
     "url": "https://www.youtube.com/watch?v=HI4LA3PyEns",
     "videoId": "HI4LA3PyEns",
     "durationSeconds": 455,
-    "publishedAt": "2026-11-03T15:00:07+00:00",
+    "publishedAt": null,
     "createdAt": "2026-11-03T05:53:58+00:00",
     "privacy": "Public",
     "originalDescription": "Which AI certification should you take in 2026?\n\nThe answer depends on the career you actually want.\n\nIn this video, I compare 7 AI certifications worth considering in 2026 for AI strategy, AI fundamentals, AI apps and agents, machine learning, MLOps/GenAIOps, production Generative AI, and advanced LLM engineering.\n\nInstead of ranking certificates as beginner, intermediate, or advanced, we match each one to a specific career path.\n\n1. AWS Certified AI Business Strategist (AIB-C01)\n\nBest for: Product managers, consultants, business analysts, sales professionals, and AI leaders.\n\nFocuses on AI strategy, business value, investment decisions, governance, responsible AI, organizational readiness, and scaling adoption. No coding or AWS implementation experience is required.\n\nCurrent beta: 85 questions | 170 minutes | $50, with AWS listing a $100 standard price.\n\n2. AWS Certified AI Practitioner\n\nBest for: Professionals who want foundational AI knowledge.\n\nCovers artificial intelligence, machine learning, Generative AI concepts, use cases, and AWS AI technologies. Suitable for technical and non-technical professionals starting their AI journey.\n\n65 questions | 90 minutes | $100\n\n3. Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)\n\nBest for: AI developers and engineers working with Microsoft Azure.\n\nCovers generative AI applications, AI agents, computer vision, text analysis, information extraction, Python, Microsoft Foundry, and Azure AI services.\n\nMicrosoft expects Python development experience and familiarity with Azure and AI concepts.\n\nExam: AI-103 | 120 minutes\n\n4. AWS Certified Machine Learning Engineer, Associate\n\nBest for: ML engineers, MLOps engineers, data engineers, and developers.\n\nFocuses on building, deploying, maintaining, and monitoring ML solutions. The newer MLA-C02 direction expands the scope to include current generative and agentic AI workloads.\n\n5. Microsoft Certified: Machine Learning Operations Engineer Associate (AI-300)\n\nBest for: MLOps, GenAIOps, platform, DevOps, and AI operations professionals.\n\nCovers MLOps infrastructure, ML lifecycle management, GenAIOps, AI quality assurance, observability, automation, and performance optimization using technologies including Azure Machine Learning, Microsoft Foundry, GitHub Actions, Bicep, and Azure CLI.\n\n6. AWS Certified Generative AI Developer, Professional (AIP-C01)\n\nBest for: Experienced developers building production Generative AI solutions.\n\nCovers foundation-model integration, RAG, vector stores, AI agents, security, governance, testing, monitoring, and optimization.\n\nThis is a professional-level path rather than a beginner certification.\n\n75 questions | 180 minutes | $300\n\n7. NVIDIA-Certified Professional Generative AI LLMs (NCP-GENL)\n\nBest for: Experienced AI/ML and LLM engineers.\n\nCovers LLM architecture, prompt engineering, data preparation, fine-tuning, distributed training, GPU optimization, scalable inference, deployment, monitoring, evaluation, and responsible AI.\n\nNVIDIA recommends approximately 2–3 years of practical AI/ML experience working with LLMs.\n\n60–70 questions | 120 minutes | $200 | Valid for 2 years\n\n🎯 Which one should you choose?\n\n💼 AI Strategy / Consulting: AWS AI Business Strategist\n 🧠 AI Fundamentals: AWS AI Practitioner\n 🤖 AI Apps & Agents: Microsoft AI-103\n ⚙️ ML Engineering: AWS Machine Learning Engineer Associate\n 🔄 MLOps / GenAIOps: Microsoft AI-300\n 🚀 Production GenAI: AWS AIP-C01\n 🔥 Advanced LLM Engineering: NVIDIA NCP-GENL\n\nBut remember:\n\nCertification alone is not the goal.\n\nA stronger career strategy is:\n\nCertification + 2–3 Practical Projects + Experience + Measurable Results\n\nIf you choose AI agents, build a tool-using agent.\n If you choose GenAI, build a RAG application with evaluation.\n If you choose MLOps, demonstrate automated deployment and monitoring.\n If you choose LLM engineering, demonstrate fine-tuning or inference optimization.\n\nThe certification can open the conversation. Your ability to apply the skills is what makes the difference.\n\n⚠️ Certification names, exam codes, pricing, availability, and objectives can change. Always verify current information on the official provider website before registering.\n\n💬 Which AI career are you targeting? AI Strategist, AI Developer, ML Engineer, MLOps Engineer, GenAI Developer, or LLM Specialist?\n\n👍 Subscribe to TechShift for practical content on AI, Microsoft Copilot, AI agents, cloud AI, and workplace technology.\n\n#AICertifications #AICareer #GenerativeAI #AWS #MicrosoftAzure #NVIDIA #MachineLearning #AIEngineer #MLOps #TechCareer"
@@ -313,7 +313,7 @@
   },
   {
     "id": "video-394f6954754c5949744667",
-    "title": "AI Made the Decision But Why When Humans Can’t Explain AI",
+    "title": "AI Made the Decision  But Why When Humans Can’t Explain AI",
     "description": "AI does not need to become conscious or send robots into the streets to gain influence. A quieter change is already more important: organizations can increasingly depend on AI-assisted systems for decisions involving finance, hiring, insurance, security and everyday business processes. Inspired by Yuval…",
     "category": "AI",
     "url": "https://www.youtube.com/watch?v=9OiTuLYItFg",
