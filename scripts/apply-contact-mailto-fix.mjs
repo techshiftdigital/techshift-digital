@@ -11,11 +11,10 @@ const ASSET_DESTINATION = join(DEFAULT_DIST, 'assets', 'contact-mailto.js');
 const RECIPIENT = 'contact@techshiftdigital.com';
 
 const localeCopy = {
-  en: 'Clicking the button opens your email application. Review the prepared email and send it yourself.',
-  es: 'Al hacer clic en el botón, se abre tu aplicación de correo. Revisa el correo preparado y envíalo tú mismo.',
-  'pt-br': 'Ao clicar no botão, seu aplicativo de e-mail será aberto. Revise o e-mail preparado e envie-o você mesmo.'
+  en: `If your email app doesn't open, copy <a href="mailto:${RECIPIENT}">${RECIPIENT}</a> and email us directly. Please include your name and message.`,
+  es: `Si no se abre tu aplicación de correo, copia <a href="mailto:${RECIPIENT}">${RECIPIENT}</a> y escríbenos directamente. Incluye tu nombre y tu mensaje.`,
+  'pt-br': `Se o aplicativo de e-mail não abrir, copie <a href="mailto:${RECIPIENT}">${RECIPIENT}</a> e envie um e-mail diretamente para nós. Inclua seu nome e sua mensagem.`
 };
-
 const deliveryClaim = /messages?\s+(?:are|is)\s+delivered|delivered\s+to\s+the\s+site\s+owner|message\s+(?:was|has\s+been)\s+sent|mensaje(?:s)?\s+(?:se\s+)?(?:entrega|envía|ha\s+sido\s+enviado)|mensage(?:m|ns)\s+(?:é|são|foi|foram)\s+(?:entregue|enviad[ao]s?)/i;
 const oldFailureMessage = /message\s+could\s+not\s+be\s+sent|no\s+se\s+pudo\s+enviar\s+el\s+mensaje|n[aã]o\s+foi\s+poss[ií]vel\s+enviar\s+a\s+mensagem/i;
 
