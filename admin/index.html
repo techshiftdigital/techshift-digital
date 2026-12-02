@@ -1,3 +1,104 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TechShift Publisher</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/admin.css"><script src="/config.js" defer></script><script src="/editor.js" defer></script></head>
-<body><div class="shell"><header class="topbar"><div class="brand">TECHSHIFT PUBLISHER<span>Owner-only editorial dashboard</span></div><button class="btn" id="newArticle" type="button">New article</button></header><div class="layout"><aside class="panel sidebar"><div class="sidebar-head"><h2>Articles</h2><button class="btn" id="refreshArticles" type="button">Refresh</button></div><p class="micro">Drafts are stored in GitHub but are not generated as public pages.</p><div class="article-list" id="articleList" aria-live="polite"></div></aside><main class="panel"><h1 id="editorTitle">New article</h1><p class="status" id="status" aria-live="polite"></p><div class="tabs" role="tablist"><button class="btn" id="editTab" role="tab" aria-selected="true" type="button">Edit</button><button class="btn" id="previewTab" role="tab" aria-selected="false" type="button">Preview</button></div><section id="editPanel"><form id="articleForm"><div class="fields"><label>Title<input name="title" maxlength="120" required></label><label>Slug<input name="slug" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="100" required></label><label>Language<select name="language"><option value="en">English</option><option value="es">Español</option><option value="pt-BR">Português</option></select></label><label>Category<select name="category"><option value="artificial-intelligence">Artificial Intelligence</option><option value="microsoft-copilot">Microsoft Copilot</option><option value="excel-productivity">Excel & Productivity</option><option value="cloud-enterprise-technology">Cloud & Enterprise Technology</option><option value="technology-tutorials">Technology Tutorials</option></select></label><label>Author name<input name="authorName" value="TechShift Digital" maxlength="100" required></label><label>Author type<select name="authorType"><option value="editorial">TechShift Digital</option><option value="guest">Guest Contributor</option><option value="sponsored">Sponsored</option></select></label><label>Publication date<input name="publishedAt" type="date" required></label><label>Translation key<input name="translationKey" maxlength="100" placeholder="Shared key for translations"></label><label class="wide">SEO title<input name="seoTitle" maxlength="65" required></label><label class="wide">Meta description<textarea name="description" minlength="80" maxlength="170" required></textarea></label><label class="wide">Article excerpt<textarea name="excerpt" maxlength="300" required></textarea></label><label>Featured image URL<input name="featuredImage" value="/assets/hero.webp"></label><label>Featured image upload<input name="featuredImageFile" type="file" accept="image/jpeg,image/png,image/webp"></label><label>YouTube URL<input name="youtube" type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Tags (comma separated)<input name="tags"></label><label class="wide">Author biography<textarea name="authorBio">Practical intelligence for modern work.</textarea></label><label class="checkbox wide"><input name="featured" type="checkbox"> Feature this article</label></div><h2>Article blocks</h2><div class="block-tools"><button class="btn" type="button" data-add="paragraph">+ Paragraph</button><button class="btn" type="button" data-add="heading2">+ H2</button><button class="btn" type="button" data-add="heading3">+ H3</button><button class="btn" type="button" data-add="image">+ Image</button><button class="btn" type="button" data-add="link">+ Link paragraph</button><button class="btn" type="button" data-add="table">+ Table</button><button class="btn" type="button" data-add="youtube">+ YouTube</button><button class="btn" type="button" data-add="list">+ List</button></div><div id="blocks"></div><div class="actions"><button class="btn" type="button" id="saveDraft">Save draft</button><button class="btn primary" type="button" id="publish">Publish</button><button class="btn danger" type="button" id="unpublish">Unpublish</button></div></form></section><section id="previewPanel" hidden><iframe class="preview" id="previewFrame" title="Article preview" sandbox="allow-same-origin"></iframe></section></main></div></div></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>TechShift Publisher</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/config.js" defer></script>
+  <script src="/editor.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">TECHSHIFT PUBLISHER<span>Owner-only content dashboard</span></div>
+      <nav class="manager-nav" aria-label="Content managers">
+        <button class="btn" id="articlesNav" type="button" aria-pressed="true">Articles</button>
+        <button class="btn" id="videosNav" type="button" aria-pressed="false">Video Manager</button>
+      </nav>
+      <button class="btn" id="newArticle" type="button">New article</button>
+    </header>
+
+    <section id="articlesSection" aria-labelledby="articlesNav">
+      <div class="layout">
+        <aside class="panel sidebar">
+          <div class="sidebar-head"><h2>Articles</h2><button class="btn" id="refreshArticles" type="button">Refresh</button></div>
+          <p class="micro">Drafts are stored in GitHub but are not generated as public pages.</p>
+          <div class="article-list" id="articleList" aria-live="polite"></div>
+        </aside>
+        <main class="panel">
+          <h1 id="editorTitle">New article</h1>
+          <p class="status" id="status" aria-live="polite"></p>
+          <div class="tabs" role="tablist">
+            <button class="btn" id="editTab" role="tab" aria-selected="true" type="button">Edit</button>
+            <button class="btn" id="previewTab" role="tab" aria-selected="false" type="button">Preview</button>
+          </div>
+          <section id="editPanel">
+            <form id="articleForm">
+              <div class="fields">
+                <label>Title<input name="title" maxlength="120" required></label>
+                <label>Slug<input name="slug" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="100" required></label>
+                <label>Language<select name="language"><option value="en">English</option><option value="es">Español</option><option value="pt-BR">Português</option></select></label>
+                <label>Category<select name="category"><option value="artificial-intelligence">Artificial Intelligence</option><option value="microsoft-copilot">Microsoft Copilot</option><option value="excel-productivity">Excel &amp; Productivity</option><option value="cloud-enterprise-technology">Cloud &amp; Enterprise Technology</option><option value="technology-tutorials">Technology Tutorials</option></select></label>
+                <label>Author name<input name="authorName" value="TechShift Digital" maxlength="100" required></label>
+                <label>Author type<select name="authorType"><option value="editorial">TechShift Digital</option><option value="guest">Guest Contributor</option><option value="sponsored">Sponsored</option></select></label>
+                <label>Publication date<input name="publishedAt" type="date" required></label>
+                <label>Translation key<input name="translationKey" maxlength="100" placeholder="Shared key for translations"></label>
+                <label class="wide">SEO title<input name="seoTitle" maxlength="65" required></label>
+                <label class="wide">Meta description<textarea name="description" minlength="80" maxlength="170" required></textarea></label>
+                <label class="wide">Article excerpt<textarea name="excerpt" maxlength="300" required></textarea></label>
+                <label>Featured image URL<input name="featuredImage" value="/assets/hero.webp"></label>
+                <label>Featured image upload<input name="featuredImageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                <label>YouTube URL<input name="youtube" type="url" placeholder="https://www.youtube.com/watch?v=..."></label>
+                <label>Tags (comma separated)<input name="tags"></label>
+                <label class="wide">Author biography<textarea name="authorBio">Practical intelligence for modern work.</textarea></label>
+                <label class="checkbox wide"><input name="featured" type="checkbox"> Feature this article</label>
+              </div>
+              <h2>Article blocks</h2>
+              <div class="block-tools">
+                <button class="btn" type="button" data-add="paragraph">+ Paragraph</button><button class="btn" type="button" data-add="heading2">+ H2</button><button class="btn" type="button" data-add="heading3">+ H3</button><button class="btn" type="button" data-add="image">+ Image</button><button class="btn" type="button" data-add="link">+ Link paragraph</button><button class="btn" type="button" data-add="table">+ Table</button><button class="btn" type="button" data-add="youtube">+ YouTube</button><button class="btn" type="button" data-add="list">+ List</button>
+              </div>
+              <div id="blocks"></div>
+              <div class="actions"><button class="btn" type="button" id="saveDraft">Save draft</button><button class="btn primary" type="button" id="publish">Publish</button><button class="btn danger" type="button" id="unpublish">Unpublish</button></div>
+            </form>
+          </section>
+          <section id="previewPanel" hidden><iframe class="preview" id="previewFrame" title="Article preview" sandbox="allow-same-origin"></iframe></section>
+        </main>
+      </div>
+    </section>
+
+    <section id="videosSection" aria-labelledby="videosNav" hidden>
+      <div class="layout">
+        <aside class="panel sidebar">
+          <div class="sidebar-head"><h2>Videos</h2><button class="btn" id="refreshVideos" type="button">Refresh</button></div>
+          <label>Search videos<input id="videoSearch" type="search" placeholder="Title or YouTube ID" autocomplete="off"></label>
+          <label>Category filter<select id="videoFilter"><option value="all">All categories</option><option value="AI">AI</option><option value="Excel">Excel</option></select></label>
+          <p class="micro" id="videoCount">Open Video Manager to load the library.</p>
+          <div class="article-list video-list" id="videoList" aria-live="polite"></div>
+        </aside>
+        <main class="panel">
+          <div class="editor-heading"><div><h1 id="videoEditorTitle">Add video</h1><p class="micro">Add or edit one public YouTube video at a time.</p></div><button class="btn" id="newVideo" type="button">New video</button></div>
+          <p class="status" id="videoStatus" aria-live="polite"></p>
+          <div class="notice deployment-notice">
+            <strong>Two separate states:</strong> saving creates one GitHub commit. The change is not live until Cloudflare successfully deploys that commit.
+          </div>
+          <form id="videoForm">
+            <input name="originalVideoId" type="hidden">
+            <div class="fields">
+              <label class="wide">YouTube URL<input name="url" type="url" placeholder="https://www.youtube.com/watch?v=..." required></label>
+              <label class="wide">Title<input name="title" maxlength="200" required></label>
+              <label>Category<select name="category" required><option value="AI">AI</option><option value="Excel">Excel</option></select></label>
+              <label>YouTube ID<input name="videoId" readonly aria-describedby="videoIdHelp"><span class="micro" id="videoIdHelp">Detected from the URL and checked against both categories.</span></label>
+            </div>
+            <div class="video-preview" id="videoPreview" hidden><img id="videoThumbnail" alt="" width="480" height="360"><div><strong id="videoPreviewTitle"></strong><p class="micro" id="videoPreviewMeta"></p></div></div>
+            <div class="actions"><button class="btn primary" type="submit" id="saveVideo">Save to GitHub</button><a class="btn" id="openVideo" href="#" target="_blank" rel="noopener noreferrer" hidden>Open on YouTube</a></div>
+          </form>
+          <div class="save-explainer"><h2>What this save updates</h2><p>The API writes <code>videos-ai.json</code>, <code>videos-excel.json</code>, <code>videos.json</code>, and <code>videos-manifest.json</code> together in one commit. Duplicate YouTube IDs are rejected before GitHub is changed.</p></div>
+        </main>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

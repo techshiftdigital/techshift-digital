@@ -59,3 +59,181 @@
   document.querySelector('#editTab').addEventListener('click',()=>{document.querySelector('#editPanel').hidden=false;document.querySelector('#previewPanel').hidden=true;document.querySelector('#editTab').setAttribute('aria-selected','true');document.querySelector('#previewTab').setAttribute('aria-selected','false');});document.querySelector('#previewTab').addEventListener('click',()=>{preview();document.querySelector('#editPanel').hidden=true;document.querySelector('#previewPanel').hidden=false;document.querySelector('#editTab').setAttribute('aria-selected','false');document.querySelector('#previewTab').setAttribute('aria-selected','true');});
   const subject=new URLSearchParams(location.search).get('new');if(subject)reset();else{reset();list();}
 })();
+
+
+(() => {
+  'use strict';
+  const cfg = window.TECHSHIFT_ADMIN || {apiBase:'/api',siteBase:'https://techshiftdigital.com'};
+  const articlesSection = document.querySelector('#articlesSection');
+  const videosSection = document.querySelector('#videosSection');
+  const articlesNav = document.querySelector('#articlesNav');
+  const videosNav = document.querySelector('#videosNav');
+  const newArticle = document.querySelector('#newArticle');
+  const form = document.querySelector('#videoForm');
+  const listEl = document.querySelector('#videoList');
+  const searchEl = document.querySelector('#videoSearch');
+  const filterEl = document.querySelector('#videoFilter');
+  const countEl = document.querySelector('#videoCount');
+  const statusEl = document.querySelector('#videoStatus');
+  const saveButton = document.querySelector('#saveVideo');
+  const thumbnail = document.querySelector('#videoThumbnail');
+  const preview = document.querySelector('#videoPreview');
+  const previewTitle = document.querySelector('#videoPreviewTitle');
+  const previewMeta = document.querySelector('#videoPreviewMeta');
+  const openVideo = document.querySelector('#openVideo');
+  let videos = [];
+  let loaded = false;
+
+  const escapeHtml = (value='') => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+  const setStatus = (message, type='') => { statusEl.textContent = message; statusEl.className = `status ${type}`.trim(); };
+  const api = async (path='', options={}) => {
+    const response = await fetch(`${cfg.apiBase}${path}`, {
+      credentials:'same-origin',
+      ...options,
+      headers:{'content-type':'application/json', ...(options.headers || {})}
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || `Request failed (${response.status})`);
+    return result;
+  };
+  const parseVideoId = value => {
+    const text = String(value || '').trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(text)) return text;
+    try {
+      const url = new URL(text);
+      if (url.hostname === 'youtu.be') return url.pathname.split('/').filter(Boolean)[0] || '';
+      if (/(^|\.)youtube\.com$/i.test(url.hostname)) {
+        return url.searchParams.get('v') || url.pathname.match(/^\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{11})/)?.[1] || '';
+      }
+    } catch {}
+    return '';
+  };
+  const canonicalUrl = id => `https://www.youtube.com/watch?v=${id}`;
+  const thumbnailUrl = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+  function showSection(section) {
+    const showingVideos = section === 'videos';
+    articlesSection.hidden = showingVideos;
+    videosSection.hidden = !showingVideos;
+    newArticle.hidden = showingVideos;
+    articlesNav.setAttribute('aria-pressed', String(!showingVideos));
+    videosNav.setAttribute('aria-pressed', String(showingVideos));
+    if (showingVideos && !loaded) loadVideos();
+  }
+
+  function updatePreview() {
+    const id = parseVideoId(form.elements.url.value);
+    form.elements.videoId.value = id;
+    if (!id) {
+      preview.hidden = true;
+      openVideo.hidden = true;
+      return;
+    }
+    const title = form.elements.title.value.trim() || 'Video preview';
+    thumbnail.src = thumbnailUrl(id);
+    thumbnail.alt = title;
+    previewTitle.textContent = title;
+    previewMeta.textContent = `${form.elements.category.value} · ${id}`;
+    preview.hidden = false;
+    openVideo.href = canonicalUrl(id);
+    openVideo.hidden = false;
+  }
+
+  function resetVideo() {
+    form.reset();
+    form.elements.originalVideoId.value = '';
+    form.elements.videoId.value = '';
+    document.querySelector('#videoEditorTitle').textContent = 'Add video';
+    preview.hidden = true;
+    openVideo.hidden = true;
+    setStatus('Ready to add one video.');
+    form.elements.url.focus();
+  }
+
+  function loadVideo(video) {
+    form.reset();
+    form.elements.originalVideoId.value = video.videoId;
+    form.elements.url.value = canonicalUrl(video.videoId);
+    form.elements.title.value = video.title;
+    form.elements.category.value = video.category;
+    form.elements.videoId.value = video.videoId;
+    document.querySelector('#videoEditorTitle').textContent = 'Edit video';
+    updatePreview();
+    setStatus(`Loaded ${video.videoId}. Changes have not been saved.`);
+  }
+
+  function renderVideos() {
+    const query = searchEl.value.trim().toLowerCase();
+    const category = filterEl.value;
+    const matches = videos.filter(video =>
+      (category === 'all' || video.category === category) &&
+      (!query || video.title.toLowerCase().includes(query) || video.videoId.toLowerCase().includes(query))
+    );
+    listEl.innerHTML = '';
+    for (const video of matches) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.innerHTML = `${escapeHtml(video.title)}<small>${escapeHtml(video.category)} · ${escapeHtml(video.videoId)}</small>`;
+      button.addEventListener('click', () => loadVideo(video));
+      listEl.append(button);
+    }
+    if (!matches.length) listEl.innerHTML = '<p class="micro">No matching videos.</p>';
+    countEl.textContent = `Showing ${matches.length} of ${videos.length} videos.`;
+  }
+
+  async function loadVideos(silent=false) {
+    if (!silent) setStatus('Loading video library from GitHub…');
+    try {
+      const result = await api('/videos');
+      videos = Array.isArray(result.videos) ? result.videos : [];
+      loaded = true;
+      renderVideos();
+      if (!silent) setStatus(`Loaded ${videos.length} videos from GitHub.`, 'ok');
+    } catch (error) {
+      listEl.innerHTML = '<p class="micro">Could not load videos.</p>';
+      setStatus(error.message, 'error');
+    }
+  }
+
+  async function saveVideo(event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const videoId = parseVideoId(form.elements.url.value);
+    if (!videoId) {
+      setStatus('Enter a valid YouTube watch, short, live, embed, or youtu.be URL.', 'error');
+      return;
+    }
+    const originalVideoId = form.elements.originalVideoId.value.trim();
+    saveButton.disabled = true;
+    setStatus('Validating and saving all four video files to GitHub…');
+    try {
+      const result = await api('/videos', {
+        method:'POST',
+        body:JSON.stringify({
+          originalVideoId,
+          video:{url:form.elements.url.value.trim(), title:form.elements.title.value.trim(), category:form.elements.category.value}
+        })
+      });
+      await loadVideos(true);
+      const saved = videos.find(video => video.videoId === result.video?.videoId);
+      if (saved) loadVideo(saved);
+      const shortSha = result.deployment?.commitSha ? ` Commit ${result.deployment.commitSha.slice(0, 7)}.` : '';
+      setStatus(`${result.message || 'Saved to GitHub.'}${shortSha}`, 'ok');
+    } catch (error) {
+      setStatus(error.message, 'error');
+    } finally {
+      saveButton.disabled = false;
+    }
+  }
+
+  articlesNav.addEventListener('click', () => showSection('articles'));
+  videosNav.addEventListener('click', () => showSection('videos'));
+  document.querySelector('#newVideo').addEventListener('click', resetVideo);
+  document.querySelector('#refreshVideos').addEventListener('click', () => loadVideos());
+  searchEl.addEventListener('input', renderVideos);
+  filterEl.addEventListener('change', renderVideos);
+  form.elements.url.addEventListener('input', updatePreview);
+  form.elements.title.addEventListener('input', updatePreview);
+  form.elements.category.addEventListener('change', updatePreview);
+  form.addEventListener('submit', saveVideo);
+})();
