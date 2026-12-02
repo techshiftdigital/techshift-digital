@@ -14,6 +14,10 @@ await cp('public', 'dist', { recursive: true });
 // editorial pages and the complete sitemap from structured article content.
 run('scripts/generate-content.mjs', ['dist']);
 
+// Regenerate the combined video inventory, manifest and all nine localized
+// video listings from the two authoritative categorized source files.
+run('scripts/apply-site-fixes.mjs', ['dist']);
+
 // Apply only the three agreed presentation/accessibility corrections to build output.
 run('scripts/apply-agreed-site-fixes.mjs', ['dist']);
 run('qa/verify-agreed-site-fixes.mjs', ['dist']);
