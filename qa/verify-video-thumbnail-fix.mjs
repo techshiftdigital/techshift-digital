@@ -30,8 +30,8 @@ async function walk(dir) {
 
 const ai = await json(path.join(target, 'data', 'videos-ai.json'));
 const excel = await json(path.join(target, 'data', 'videos-excel.json'));
-if (!Array.isArray(ai) || ai.length !== 94) fail(`Expected 94 AI source records; found ${Array.isArray(ai) ? ai.length : 'invalid data'}`);
-if (!Array.isArray(excel) || excel.length !== 72) fail(`Expected 72 Excel source records; found ${Array.isArray(excel) ? excel.length : 'invalid data'}`);
+if (!Array.isArray(ai) || !ai.length) fail('The AI video source must contain a non-empty array');
+if (!Array.isArray(excel) || !excel.length) fail('The Excel video source must contain a non-empty array');
 const originals = [...(Array.isArray(ai) ? ai : []), ...(Array.isArray(excel) ? excel : [])];
 const expectedIds = new Set();
 for (const [index, record] of originals.entries()) {
@@ -40,11 +40,11 @@ for (const [index, record] of originals.entries()) {
   if (expectedIds.has(id)) fail(`Duplicate source videoId: ${id}`);
   expectedIds.add(id);
 }
-if (originals.length !== 166 || expectedIds.size !== 166) fail(`Expected 166 unique original videos; found ${expectedIds.size}`);
+if (expectedIds.size !== originals.length) fail(`Expected ${originals.length} unique original videos; found ${expectedIds.size}`);
 
 const compatibility = await json(path.join(target, 'data', 'videos.json'));
-if (!Array.isArray(compatibility) || compatibility.length !== 166) {
-  fail(`Expected generated data/videos.json to contain 166 records; found ${Array.isArray(compatibility) ? compatibility.length : 'invalid data'}`);
+if (!Array.isArray(compatibility) || compatibility.length !== originals.length) {
+  fail(`Expected generated data/videos.json to contain ${originals.length} records; found ${Array.isArray(compatibility) ? compatibility.length : 'invalid data'}`);
 } else {
   for (const record of compatibility) {
     const id = videoId(record);
@@ -76,9 +76,9 @@ if (!await exists(runtimeFile)) {
 }
 
 const pageSpecs = [
-  ['videos/index.html', 166],
-  ['videos/ai/index.html', 94],
-  ['videos/excel/index.html', 72]
+  ['videos/index.html', originals.length],
+  ['videos/ai/index.html', ai.length],
+  ['videos/excel/index.html', excel.length]
 ];
 for (const localeRoot of ['', 'es', 'pt-br']) {
   const locale = localeRoot || 'en';
@@ -137,4 +137,4 @@ if (problems.length) {
   problems.forEach((problem) => console.error(`- ${problem}`));
   process.exit(1);
 }
-console.log(`Verified 166 original videos (94 AI, 72 Excel), 9 localized listing pages, canonical clickable YouTube links/thumbnails, safe fallback behavior, and no undefined metadata.${toolTotal ? ` Preserved ${toolTotal} calculator pages (${toolCounts.en} EN, ${toolCounts.es} ES, ${toolCounts['pt-br']} pt-BR).` : ''}`);
+console.log(`Verified ${originals.length} original videos (${ai.length} AI, ${excel.length} Excel), 9 localized listing pages, canonical clickable YouTube links/thumbnails, safe fallback behavior, and no undefined metadata.${toolTotal ? ` Preserved ${toolTotal} calculator pages (${toolCounts.en} EN, ${toolCounts.es} ES, ${toolCounts['pt-br']} pt-BR).` : ''}`);

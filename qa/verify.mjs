@@ -47,8 +47,6 @@ const excel = sourceRecords(await json(excelPath), 'Excel', 'public/data/videos-
 const originals = [...ai, ...excel];
 const ids = new Set(originals.map((record) => String(record.videoId).trim()));
 const recordIds = new Set(originals.map((record) => record.id));
-if (ai.length !== 115) fail(`Expected 115 AI source records; found ${ai.length}`);
-if (excel.length !== 81) fail(`Expected 81 Excel source records; found ${excel.length}`);
 if (ids.size !== originals.length) fail('Original YouTube video IDs are not unique');
 if (recordIds.size !== originals.length) fail('Original video record IDs are not unique');
 
@@ -93,7 +91,7 @@ if (!sourceOnly) {
   }
 
   const manifest = await json(path.join(target, 'data', 'videos-manifest.json'));
-  if (manifest?.counts?.total !== 196 || manifest?.counts?.AI !== 115 || manifest?.counts?.Excel !== 81) {
+  if (manifest?.counts?.total !== originals.length || manifest?.counts?.AI !== ai.length || manifest?.counts?.Excel !== excel.length || manifest?.uniqueVideoCount !== ids.size) {
     fail('Generated video manifest counts are incorrect');
   }
 

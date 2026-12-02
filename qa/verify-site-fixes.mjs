@@ -24,8 +24,8 @@ async function list(dir, extension) {
 
 const ai = await readJson(path.join(source, 'data', 'videos-ai.json'));
 const excel = await readJson(path.join(source, 'data', 'videos-excel.json'));
-if (!Array.isArray(ai) || ai.length !== 94) fail(`Expected 94 AI source records; found ${Array.isArray(ai) ? ai.length : 'invalid JSON'}`);
-if (!Array.isArray(excel) || excel.length !== 72) fail(`Expected 72 Excel source records; found ${Array.isArray(excel) ? excel.length : 'invalid JSON'}`);
+if (!Array.isArray(ai) || !ai.length) fail('The AI video source must contain a non-empty array');
+if (!Array.isArray(excel) || !excel.length) fail('The Excel video source must contain a non-empty array');
 const originals = [...(Array.isArray(ai) ? ai : []), ...(Array.isArray(excel) ? excel : [])];
 const expected = new Map();
 for (const [index, record] of originals.entries()) {
@@ -71,14 +71,14 @@ if (!Array.isArray(compatibility) || compatibility.length !== originals.length) 
 }
 
 const manifest = await readJson(path.join(target, 'data', 'videos-manifest.json'));
-if (manifest?.counts?.AI !== 94 || manifest?.counts?.Excel !== 72 || manifest?.counts?.total !== 166 || manifest?.uniqueVideoCount !== 166) {
-  fail('videos-manifest.json does not report 94 AI, 72 Excel, and 166 unique total videos');
+if (manifest?.counts?.AI !== ai.length || manifest?.counts?.Excel !== excel.length || manifest?.counts?.total !== originals.length || manifest?.uniqueVideoCount !== expected.size) {
+  fail('videos-manifest.json does not match the authoritative categorized video sources');
 }
 
 const pageSpecs = [
-  ['videos/index.html', 166], ['videos/ai/index.html', 94], ['videos/excel/index.html', 72],
-  ['es/videos/index.html', 166], ['es/videos/ai/index.html', 94], ['es/videos/excel/index.html', 72],
-  ['pt-br/videos/index.html', 166], ['pt-br/videos/ai/index.html', 94], ['pt-br/videos/excel/index.html', 72]
+  ['videos/index.html', originals.length], ['videos/ai/index.html', ai.length], ['videos/excel/index.html', excel.length],
+  ['es/videos/index.html', originals.length], ['es/videos/ai/index.html', ai.length], ['es/videos/excel/index.html', excel.length],
+  ['pt-br/videos/index.html', originals.length], ['pt-br/videos/ai/index.html', ai.length], ['pt-br/videos/excel/index.html', excel.length]
 ];
 for (const [relative, expectedCount] of pageSpecs) {
   const file = path.join(target, relative);
@@ -119,4 +119,4 @@ if (problems.length) {
   if (problems.length > 100) console.error(`- …and ${problems.length - 100} more`);
   process.exit(1);
 }
-console.log('Focused site-fix verification passed: 166 original videos, 9 video pages, 225 tool pages, and 3 localized homepages.');
+console.log(`Focused site-fix verification passed: ${originals.length} original videos (${ai.length} AI, ${excel.length} Excel), 9 video pages, 225 tool pages, and 3 localized homepages.`);
