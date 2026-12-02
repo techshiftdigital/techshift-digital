@@ -27,4 +27,4 @@ run('qa/verify.mjs', ['dist']);
 run('qa/verify-seo-remediation.mjs', ['dist']);
 run('qa/verify-publishing.mjs', ['dist']);
 
-console.log('TechShift Digital v5.2.1 build complete: dist/');
+console.log('TechShift Digital v5.3.1 build complete: dist/');

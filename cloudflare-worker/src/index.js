@@ -28,64 +28,21 @@ const articleId = article => `${article.language}:${article.slug}`;
 const articlePath = article => `content/articles/${localeDirectory(article.language)}/${article.slug}.json`;
 const publicArticleUrl = article => `https://techshiftdigital.com${article.language === 'en' ? '' : article.language === 'es' ? '/es' : '/pt-br'}/insights/${article.slug}/`;
 const githubBase = env => `https://api.github.com/repos/${encodeURIComponent(env.GITHUB_OWNER)}/${encodeURIComponent(env.GITHUB_REPO)}`;
-const githubHeaders = env => ({authorization:`Bearer ${env.GITHUB_TOKEN}`,'user-agent':'TechShift-Publisher/5.2.1','x-github-api-version':'2022-11-28',accept:'application/vnd.github+json'});
+const githubHeaders = env => ({authorization:`Bearer ${env.GITHUB_TOKEN}`,'user-agent':'TechShift-Publisher/5.3.1','x-github-api-version':'2022-11-28',accept:'application/vnd.github+json'});
 
-async function github(env, url, options = {}) {
-  const response = await fetch(`${githubBase(env)}${url}`, {...options, headers:{...githubHeaders(env), ...(options.headers || {})}});
-  if (response.status === 404) return null;
+async function github(env, url, {allowNotFound = false, ...options} = {}) {
+  const response = await fetch(`${githubBase(env)}${url}`, {
+    ...options,
+    cache:'no-store',
+    headers:{...githubHeaders(env), 'cache-control':'no-cache', ...(options.headers || {})}
+  });
+  if (response.status === 404 && allowNotFound) return null;
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(`GitHub ${response.status}: ${body.message || 'request failed'}`);
   return body;
 }
-class GitHubBranchUpdateError extends Error {
-  constructor(message, commitSha, ref) {
-    super(message);
-    this.name = 'GitHubBranchUpdateError';
-    this.code = 'github_branch_update_failed';
-    this.commitSha = commitSha;
-    this.ref = ref;
-  }
-}
-function githubBranchRefPaths(branchValue) {
-  const branch = String(branchValue || 'main').replace(/^refs\/heads\//, '');
-  const encoded = branch.split('/').map(encodeURIComponent).join('/');
-  return {
-    branch,
-    ref:`refs/heads/${branch}`,
-    read:`/git/ref/heads/${encoded}`,
-    update:`/git/refs/heads/${encoded}`
-  };
-}
-async function updateGitHubBranchAndVerify(env, branch, commitSha) {
-  const paths = githubBranchRefPaths(branch);
-  let updated;
-  try {
-    updated = await github(env, paths.update, {
-      method:'PATCH',
-      headers:{'content-type':'application/json'},
-      body:JSON.stringify({sha:commitSha, force:false})
-    });
-  } catch (error) {
-    throw new GitHubBranchUpdateError(`GitHub created commit ${commitSha}, but could not update ${paths.ref}: ${error.message}`, commitSha, paths.ref);
-  }
-  if (updated?.object?.sha !== commitSha) {
-    throw new GitHubBranchUpdateError(`GitHub created commit ${commitSha}, but did not confirm that ${paths.ref} was updated. The change was not published to the branch.`, commitSha, paths.ref);
-  }
-
-  let verified;
-  try {
-    verified = await github(env, paths.read);
-  } catch (error) {
-    throw new GitHubBranchUpdateError(`GitHub updated ${paths.ref} to commit ${commitSha}, but branch verification failed: ${error.message}`, commitSha, paths.ref);
-  }
-  const verifiedSha = verified?.object?.sha;
-  if (verifiedSha !== commitSha) {
-    throw new GitHubBranchUpdateError(`GitHub created commit ${commitSha}, but verification found ${paths.ref} at ${verifiedSha || 'an unknown commit'}. The save was not confirmed.`, commitSha, paths.ref);
-  }
-  return {ref:paths.ref, sha:verifiedSha};
-}
 async function getFile(env, filePath) {
-  return github(env, `/contents/${filePath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(env.GITHUB_BRANCH || 'main')}`);
+  return github(env, `/contents/${filePath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(env.GITHUB_BRANCH || 'main')}`, {allowNotFound:true});
 }
 async function loadIndex(env) {
   const file = await getFile(env, INDEX_PATH);
@@ -247,22 +204,37 @@ async function createBlob(env, value, encoding = 'utf-8') {
   const blob = await github(env, '/git/blobs', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({content, encoding})});
   return blob.sha;
 }
-async function commitArticleAndIndex(env, article, index, imageWrites, oldPath) {
-  const branch = env.GITHUB_BRANCH || 'main';
-  const refPath = `/git/ref/heads/${branch.split('/').map(encodeURIComponent).join('/')}`;
-  const ref = await github(env, refPath);
-  if (!ref?.object?.sha) throw new Error('Could not resolve the configured GitHub branch.');
-  const baseSha = ref.object.sha;
+const encodedBranch = branch => branch.split('/').map(encodeURIComponent).join('/');
+const readRefPath = branch => `/git/ref/heads/${encodedBranch(branch)}`;
+const updateRefPath = branch => `/git/refs/heads/${encodedBranch(branch)}`;
+async function branchState(env, branch = env.GITHUB_BRANCH || 'main') {
+  const ref = await github(env, readRefPath(branch));
+  const baseSha = ref?.object?.sha;
+  if (!baseSha) throw new Error('Could not resolve the configured GitHub branch.');
   const baseCommit = await github(env, `/git/commits/${encodeURIComponent(baseSha)}`);
   if (!baseCommit?.tree?.sha) throw new Error('Could not resolve the configured branch tree.');
+  return {branch, baseSha, baseTreeSha:baseCommit.tree.sha};
+}
+async function advanceBranch(env, branch, commitSha) {
+  const updated = await github(env, updateRefPath(branch), {
+    method:'PATCH',
+    headers:{'content-type':'application/json'},
+    body:JSON.stringify({sha:commitSha, force:false})
+  });
+  if (updated?.object?.sha !== commitSha) throw new Error('GitHub did not confirm the branch update.');
+  const verified = await github(env, readRefPath(branch));
+  if (verified?.object?.sha !== commitSha) throw new Error('The new commit is not reachable from the configured GitHub branch.');
+}
+async function commitArticleAndIndex(env, article, index, imageWrites, oldPath) {
+  const {branch, baseSha, baseTreeSha} = await branchState(env);
   const tree = [];
   for (const image of imageWrites) tree.push({path:image.path, mode:'100644', type:'blob', sha:await createBlob(env, image.bytes, 'base64')});
   tree.push({path:articlePath(article), mode:'100644', type:'blob', sha:await createBlob(env, `${JSON.stringify(article, null, 2)}\n`)});
   tree.push({path:INDEX_PATH, mode:'100644', type:'blob', sha:await createBlob(env, `${JSON.stringify(index, null, 2)}\n`)});
   if (oldPath && oldPath !== articlePath(article)) tree.push({path:oldPath, mode:'100644', type:'blob', sha:null});
-  const createdTree = await github(env, '/git/trees', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({base_tree:baseCommit.tree.sha, tree})});
+  const createdTree = await github(env, '/git/trees', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({base_tree:baseTreeSha, tree})});
   const commit = await github(env, '/git/commits', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({message:`${article.status}(${article.id}): ${article.title}`, tree:createdTree.sha, parents:[baseSha]})});
-  await github(env, refPath, {method:'PATCH', headers:{'content-type':'application/json'}, body:JSON.stringify({sha:commit.sha, force:false})});
+  await advanceBranch(env, branch, commit.sha);
   return commit.sha;
 }
 async function articles(request, env) {
@@ -379,16 +351,10 @@ function buildVideoInventory(ai, excel) {
   return {compatibility, manifest};
 }
 async function getFileAtRef(env, filePath, ref) {
-  return github(env, `/contents/${filePath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(ref)}`);
+  return github(env, `/contents/${filePath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(ref)}`, {allowNotFound:true});
 }
 async function loadVideoSources(env) {
-  const branch = env.GITHUB_BRANCH || 'main';
-  const refPath = githubBranchRefPaths(branch).read;
-  const ref = await github(env, refPath);
-  const baseSha = ref?.object?.sha;
-  if (!baseSha) throw new Error('Could not resolve the configured GitHub branch.');
-  const baseCommit = await github(env, `/git/commits/${encodeURIComponent(baseSha)}`);
-  if (!baseCommit?.tree?.sha) throw new Error('Could not resolve the configured branch tree.');
+  const {branch, baseSha, baseTreeSha} = await branchState(env);
   const [aiFile, excelFile] = await Promise.all([
     getFileAtRef(env, VIDEO_SOURCE_PATHS.AI, baseSha),
     getFileAtRef(env, VIDEO_SOURCE_PATHS.Excel, baseSha)
@@ -397,7 +363,7 @@ async function loadVideoSources(env) {
   const ai = JSON.parse(base64ToText(aiFile.content));
   const excel = JSON.parse(base64ToText(excelFile.content));
   validateVideoSources(ai, excel);
-  return {branch, refPath, baseSha, baseTreeSha:baseCommit.tree.sha, ai, excel};
+  return {branch, baseSha, baseTreeSha, ai, excel};
 }
 async function commitVideoInventory(env, state, title, mode) {
   const {compatibility, manifest} = buildVideoInventory(state.ai, state.excel);
@@ -423,8 +389,8 @@ async function commitVideoInventory(env, state, title, mode) {
     headers:{'content-type':'application/json'},
     body:JSON.stringify({message:`videos(${mode}): ${title}`, tree:tree.sha, parents:[state.baseSha]})
   });
-  const branch = await updateGitHubBranchAndVerify(env, state.branch, commit.sha);
-  return {commitSha:commit.sha, counts:manifest.counts, ref:branch.ref};
+  await advanceBranch(env, state.branch, commit.sha);
+  return {commitSha:commit.sha, counts:manifest.counts};
 }
 function publicVideo(record) {
   const id = String(record.videoId).trim();
@@ -487,17 +453,11 @@ async function videos(request, env) {
     else target.unshift(record);
     validateVideoSources(state.ai, state.excel);
     const mode = existing ? 'update' : 'add';
-    let deployment;
-    try {
-      deployment = await commitVideoInventory(env, state, title, mode);
-    } catch (error) {
-      if (error instanceof GitHubBranchUpdateError) return json({error:error.message, code:error.code, commitSha:error.commitSha, ref:error.ref}, 502);
-      throw error;
-    }
+    const deployment = await commitVideoInventory(env, state, title, mode);
     return json({
       video:publicVideo(record),
-      deployment:{state:'pending',commitSha:deployment.commitSha,ref:deployment.ref,verified:true,counts:deployment.counts,publicUrl:`https://techshiftdigital.com/videos/`},
-      message:`Saved all four video files to GitHub. Verified ${deployment.ref} at commit ${deployment.commitSha}. Cloudflare deployment is pending; verify a successful build and the public video library before treating this change as live.`
+      deployment:{state:'pending',commitSha:deployment.commitSha,counts:deployment.counts,publicUrl:`https://techshiftdigital.com/videos/`},
+      message:'Saved all four video files to GitHub. Cloudflare deployment is pending; verify a successful build and the public video library before treating this change as live.'
     });
   }
   return json({error:'Method not allowed.'}, 405, {allow:'GET, POST'});

@@ -1,0 +1,245 @@
+--- a/cloudflare-worker/src/index.js
++++ b/cloudflare-worker/src/index.js
+@@ -28,17 +28,21 @@
+ const articlePath = article => `content/articles/${localeDirectory(article.language)}/${article.slug}.json`;
+ const publicArticleUrl = article => `https://techshiftdigital.com${article.language === 'en' ? '' : article.language === 'es' ? '/es' : '/pt-br'}/insights/${article.slug}/`;
+ const githubBase = env => `https://api.github.com/repos/${encodeURIComponent(env.GITHUB_OWNER)}/${encodeURIComponent(env.GITHUB_REPO)}`;
+-const githubHeaders = env => ({authorization:`Bearer ${env.GITHUB_TOKEN}`,'user-agent':'TechShift-Publisher/5.2.1','x-github-api-version':'2022-11-28',accept:'application/vnd.github+json'});
+-
+-async function github(env, url, options = {}) {
+-  const response = await fetch(`${githubBase(env)}${url}`, {...options, headers:{...githubHeaders(env), ...(options.headers || {})}});
+-  if (response.status === 404) return null;
++const githubHeaders = env => ({authorization:`Bearer ${env.GITHUB_TOKEN}`,'user-agent':'TechShift-Publisher/5.3.1','x-github-api-version':'2022-11-28',accept:'application/vnd.github+json'});
++
++async function github(env, url, {allowNotFound = false, ...options} = {}) {
++  const response = await fetch(`${githubBase(env)}${url}`, {
++    ...options,
++    cache:'no-store',
++    headers:{...githubHeaders(env), 'cache-control':'no-cache', ...(options.headers || {})}
++  });
++  if (response.status === 404 && allowNotFound) return null;
+   const body = await response.json().catch(() => ({}));
+   if (!response.ok) throw new Error(`GitHub ${response.status}: ${body.message || 'request failed'}`);
+   return body;
+ }
+ async function getFile(env, filePath) {
+-  return github(env, `/contents/${filePath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(env.GITHUB_BRANCH || 'main')}`);
++  return github(env, `/contents/${filePath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(env.GITHUB_BRANCH || 'main')}`, {allowNotFound:true});
+ }
+ async function loadIndex(env) {
+   const file = await getFile(env, INDEX_PATH);
+@@ -200,22 +204,37 @@
+   const blob = await github(env, '/git/blobs', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({content, encoding})});
+   return blob.sha;
+ }
+-async function commitArticleAndIndex(env, article, index, imageWrites, oldPath) {
+-  const branch = env.GITHUB_BRANCH || 'main';
+-  const refPath = `/git/ref/heads/${branch.split('/').map(encodeURIComponent).join('/')}`;
+-  const ref = await github(env, refPath);
+-  if (!ref?.object?.sha) throw new Error('Could not resolve the configured GitHub branch.');
+-  const baseSha = ref.object.sha;
++const encodedBranch = branch => branch.split('/').map(encodeURIComponent).join('/');
++const readRefPath = branch => `/git/ref/heads/${encodedBranch(branch)}`;
++const updateRefPath = branch => `/git/refs/heads/${encodedBranch(branch)}`;
++async function branchState(env, branch = env.GITHUB_BRANCH || 'main') {
++  const ref = await github(env, readRefPath(branch));
++  const baseSha = ref?.object?.sha;
++  if (!baseSha) throw new Error('Could not resolve the configured GitHub branch.');
+   const baseCommit = await github(env, `/git/commits/${encodeURIComponent(baseSha)}`);
+   if (!baseCommit?.tree?.sha) throw new Error('Could not resolve the configured branch tree.');
++  return {branch, baseSha, baseTreeSha:baseCommit.tree.sha};
++}
++async function advanceBranch(env, branch, commitSha) {
++  const updated = await github(env, updateRefPath(branch), {
++    method:'PATCH',
++    headers:{'content-type':'application/json'},
++    body:JSON.stringify({sha:commitSha, force:false})
++  });
++  if (updated?.object?.sha !== commitSha) throw new Error('GitHub did not confirm the branch update.');
++  const verified = await github(env, readRefPath(branch));
++  if (verified?.object?.sha !== commitSha) throw new Error('The new commit is not reachable from the configured GitHub branch.');
++}
++async function commitArticleAndIndex(env, article, index, imageWrites, oldPath) {
++  const {branch, baseSha, baseTreeSha} = await branchState(env);
+   const tree = [];
+   for (const image of imageWrites) tree.push({path:image.path, mode:'100644', type:'blob', sha:await createBlob(env, image.bytes, 'base64')});
+   tree.push({path:articlePath(article), mode:'100644', type:'blob', sha:await createBlob(env, `${JSON.stringify(article, null, 2)}\n`)});
+   tree.push({path:INDEX_PATH, mode:'100644', type:'blob', sha:await createBlob(env, `${JSON.stringify(index, null, 2)}\n`)});
+   if (oldPath && oldPath !== articlePath(article)) tree.push({path:oldPath, mode:'100644', type:'blob', sha:null});
+-  const createdTree = await github(env, '/git/trees', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({base_tree:baseCommit.tree.sha, tree})});
++  const createdTree = await github(env, '/git/trees', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({base_tree:baseTreeSha, tree})});
+   const commit = await github(env, '/git/commits', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({message:`${article.status}(${article.id}): ${article.title}`, tree:createdTree.sha, parents:[baseSha]})});
+-  await github(env, refPath, {method:'PATCH', headers:{'content-type':'application/json'}, body:JSON.stringify({sha:commit.sha, force:false})});
++  await advanceBranch(env, branch, commit.sha);
+   return commit.sha;
+ }
+ async function articles(request, env) {
+@@ -332,16 +351,10 @@
+   return {compatibility, manifest};
+ }
+ async function getFileAtRef(env, filePath, ref) {
+-  return github(env, `/contents/${filePath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(ref)}`);
++  return github(env, `/contents/${filePath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(ref)}`, {allowNotFound:true});
+ }
+ async function loadVideoSources(env) {
+-  const branch = env.GITHUB_BRANCH || 'main';
+-  const refPath = `/git/ref/heads/${branch.split('/').map(encodeURIComponent).join('/')}`;
+-  const ref = await github(env, refPath);
+-  const baseSha = ref?.object?.sha;
+-  if (!baseSha) throw new Error('Could not resolve the configured GitHub branch.');
+-  const baseCommit = await github(env, `/git/commits/${encodeURIComponent(baseSha)}`);
+-  if (!baseCommit?.tree?.sha) throw new Error('Could not resolve the configured branch tree.');
++  const {branch, baseSha, baseTreeSha} = await branchState(env);
+   const [aiFile, excelFile] = await Promise.all([
+     getFileAtRef(env, VIDEO_SOURCE_PATHS.AI, baseSha),
+     getFileAtRef(env, VIDEO_SOURCE_PATHS.Excel, baseSha)
+@@ -350,7 +363,7 @@
+   const ai = JSON.parse(base64ToText(aiFile.content));
+   const excel = JSON.parse(base64ToText(excelFile.content));
+   validateVideoSources(ai, excel);
+-  return {branch, refPath, baseSha, baseTreeSha:baseCommit.tree.sha, ai, excel};
++  return {branch, baseSha, baseTreeSha, ai, excel};
+ }
+ async function commitVideoInventory(env, state, title, mode) {
+   const {compatibility, manifest} = buildVideoInventory(state.ai, state.excel);
+@@ -376,11 +389,7 @@
+     headers:{'content-type':'application/json'},
+     body:JSON.stringify({message:`videos(${mode}): ${title}`, tree:tree.sha, parents:[state.baseSha]})
+   });
+-  await github(env, state.refPath, {
+-    method:'PATCH',
+-    headers:{'content-type':'application/json'},
+-    body:JSON.stringify({sha:commit.sha, force:false})
+-  });
++  await advanceBranch(env, state.branch, commit.sha);
+   return {commitSha:commit.sha, counts:manifest.counts};
+ }
+ function publicVideo(record) {
+--- a/qa/test-publishing-scale.mjs
++++ b/qa/test-publishing-scale.mjs
+@@ -20,7 +20,7 @@
+ 
+ const index=articles.map(article=>({id:article.id,path:`content/articles/${article.language==='pt-BR'?'pt-br':article.language}/${article.slug}.json`,slug:article.slug,title:article.title,status:article.status,language:article.language,translationKey:article.translationKey,category:article.category,publishedAt:article.publishedAt,updatedAt:article.updatedAt,featured:article.featured}));
+ const encode=value=>Buffer.from(value).toString('base64');const keys=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);const jwk=await crypto.subtle.exportKey('jwk',keys.publicKey);jwk.kid='scale-key';jwk.alg='RS256';jwk.use='sig';const b64url=value=>Buffer.from(typeof value==='string'?value:JSON.stringify(value)).toString('base64url');const now=Math.floor(Date.now()/1000);const tokenHead=b64url({alg:'RS256',kid:'scale-key',typ:'JWT'});const tokenBody=b64url({email:'owner@example.com',iss:'https://test.cloudflareaccess.com',aud:'scale-audience',iat:now,exp:now+300});const signingInput=`${tokenHead}.${tokenBody}`;const signature=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',keys.privateKey,new TextEncoder().encode(signingInput));const token=`${signingInput}.${Buffer.from(signature).toString('base64url')}`;
+-let githubRequests=0;let blobNumber=0;const trees=[];const commits=[];const refs=[];const originalFetch=globalThis.fetch;
++let githubRequests=0;let blobNumber=0;let branchHead='base-sha';let rejectRefUpdate=false;const trees=[];const commits=[];const refs=[];const refUpdateUrls=[];const originalFetch=globalThis.fetch;
+ globalThis.fetch=async (input,options={})=>{
+   const url=String(input);const method=options.method||'GET';
+   if(url==='https://test.cloudflareaccess.com/cdn-cgi/access/certs')return new Response(JSON.stringify({keys:[jwk]}),{status:200,headers:{'content-type':'application/json'}});
+@@ -28,12 +28,12 @@
+     githubRequests++;
+     if(url.includes('/contents/content/articles-index.json'))return new Response(JSON.stringify({content:encode(`${JSON.stringify(index)}\n`)}),{status:200,headers:{'content-type':'application/json'}});
+     const entry=index.find(item=>url.includes(item.path.split('/').map(encodeURIComponent).join('/')));if(entry){const article=articles.find(item=>item.id===entry.id);return new Response(JSON.stringify({content:encode(`${JSON.stringify(article)}\n`)}),{status:200,headers:{'content-type':'application/json'}});}
+-    if(url.includes('/git/ref/heads/main')&&method==='GET')return new Response(JSON.stringify({object:{sha:'base-sha'}}),{status:200,headers:{'content-type':'application/json'}});
+-    if(url.endsWith('/git/commits/base-sha')&&method==='GET')return new Response(JSON.stringify({sha:'base-sha',tree:{sha:'base-tree-sha'}}),{status:200,headers:{'content-type':'application/json'}});
++    if(url.includes('/git/ref/heads/main')&&method==='GET')return new Response(JSON.stringify({object:{sha:branchHead}}),{status:200,headers:{'content-type':'application/json'}});
++    if(url.endsWith(`/git/commits/${branchHead}`)&&method==='GET'){const number=branchHead.match(/^commit-(\d+)$/)?.[1];return new Response(JSON.stringify({sha:branchHead,tree:{sha:number?`tree-${number}`:'base-tree-sha'}}),{status:200,headers:{'content-type':'application/json'}});}
+     if(url.endsWith('/git/blobs')&&method==='POST')return new Response(JSON.stringify({sha:`blob-${++blobNumber}`}),{status:201,headers:{'content-type':'application/json'}});
+     if(url.endsWith('/git/trees')&&method==='POST'){trees.push(JSON.parse(options.body));return new Response(JSON.stringify({sha:`tree-${trees.length}`}),{status:201,headers:{'content-type':'application/json'}});}
+     if(url.endsWith('/git/commits')&&method==='POST'){commits.push(JSON.parse(options.body));return new Response(JSON.stringify({sha:`commit-${commits.length}`}),{status:201,headers:{'content-type':'application/json'}});}
+-    if(url.includes('/git/ref/heads/main')&&method==='PATCH'){refs.push(JSON.parse(options.body));return new Response(JSON.stringify({object:{sha:refs.at(-1).sha}}),{status:200,headers:{'content-type':'application/json'}});}
++    if(url.includes('/git/ref')&&method==='PATCH'){refUpdateUrls.push(url);if(!url.includes('/git/refs/heads/main')||rejectRefUpdate)return new Response(JSON.stringify({message:'Reference update failed'}),{status:404,headers:{'content-type':'application/json'}});refs.push(JSON.parse(options.body));branchHead=refs.at(-1).sha;return new Response(JSON.stringify({object:{sha:branchHead}}),{status:200,headers:{'content-type':'application/json'}});}
+     return new Response(JSON.stringify({message:`Unhandled ${method} ${url}`}),{status:500,headers:{'content-type':'application/json'}});
+   }
+   return new Response('{}',{status:500,headers:{'content-type':'application/json'}});
+@@ -43,7 +43,8 @@
+   const worker=(await import(`${pathToFileURL(testWorker).href}?v=${Date.now()}`)).default;const env={GITHUB_OWNER:'owner',GITHUB_REPO:'repo',GITHUB_BRANCH:'main',GITHUB_TOKEN:'test-token',ADMIN_EMAIL:'owner@example.com',ACCESS_AUD:'scale-audience',ACCESS_TEAM_DOMAIN:'test.cloudflareaccess.com'};const headers={Origin:'https://admin.techshiftdigital.com','Cf-Access-Jwt-Assertion':token};
+   const beforeList=githubRequests;const listResponse=await worker.fetch(new Request('https://admin.techshiftdigital.com/api/articles',{headers}),env);const listed=await listResponse.json();assert(listResponse.status===200&&listed.articles.length===120,'Dashboard list must return all 120 lightweight records');assert(githubRequests-beforeList===1,'Dashboard list must make exactly one GitHub request');assert(listed.requestProfile?.fullArticlesLoaded===0,'Dashboard list must not load full articles');
+   const beforeOpen=githubRequests;const openedResponse=await worker.fetch(new Request(`https://admin.techshiftdigital.com/api/articles?id=${encodeURIComponent(index[0].id)}`,{headers}),env);const opened=await openedResponse.json();assert(openedResponse.status===200&&opened.article.id===index[0].id,'Opening one record must return its full article');assert(githubRequests-beforeOpen===2,'Opening one article must make one index and one article GitHub request');
+-  const draft=structuredClone(articles[0]);draft.title='Edited scale article';draft.status='published';const publishResponse=await worker.fetch(new Request('https://admin.techshiftdigital.com/api/articles',{method:'POST',headers:{...headers,'content-type':'application/json'},body:JSON.stringify({article:draft,originalId:draft.id})}),env);const publish=await publishResponse.json();assert(publishResponse.status===200&&publish.deployment?.state==='pending','Publishing must report deployment pending, not live');const publishTree=trees.at(-1)?.tree||[];assert(publishTree.some(item=>item.path==='content/articles-index.json')&&publishTree.some(item=>item.path===index[0].path),'Article and index must be written through the same Git tree/commit');
+-  draft.status='draft';const unpublishResponse=await worker.fetch(new Request('https://admin.techshiftdigital.com/api/articles',{method:'POST',headers:{...headers,'content-type':'application/json'},body:JSON.stringify({article:draft,originalId:draft.id})}),env);const unpublish=await unpublishResponse.json();assert(unpublishResponse.status===200&&unpublish.deployment?.state==='not-public','Unpublishing must save a private draft and report not-public');assert(commits.length===2&&refs.length===2,'Publish and unpublish must each update one atomic commit');
++  const draft=structuredClone(articles[0]);draft.title='Edited scale article';draft.status='published';const publishResponse=await worker.fetch(new Request('https://admin.techshiftdigital.com/api/articles',{method:'POST',headers:{...headers,'content-type':'application/json'},body:JSON.stringify({article:draft,originalId:draft.id})}),env);const publish=await publishResponse.json();assert(publishResponse.status===200&&publish.deployment?.state==='pending','Publishing must report deployment pending, not live');assert(branchHead===publish.deployment?.commitSha,'Published article commit must be reachable from the configured branch');const publishTree=trees.at(-1)?.tree||[];assert(publishTree.some(item=>item.path==='content/articles-index.json')&&publishTree.some(item=>item.path===index[0].path),'Article and index must be written through the same Git tree/commit');
++  draft.status='draft';const unpublishResponse=await worker.fetch(new Request('https://admin.techshiftdigital.com/api/articles',{method:'POST',headers:{...headers,'content-type':'application/json'},body:JSON.stringify({article:draft,originalId:draft.id})}),env);const unpublish=await unpublishResponse.json();assert(unpublishResponse.status===200&&unpublish.deployment?.state==='not-public','Unpublishing must save a private draft and report not-public');assert(commits.length===2&&refs.length===2,'Publish and unpublish must each update one atomic commit');assert(branchHead===unpublish.deployment?.commitSha,'Unpublished article commit must be reachable from the configured branch');assert(refUpdateUrls.every(url=>url.includes('/git/refs/heads/main')),'Branch writes must use GitHub\'s plural /git/refs endpoint');
++  rejectRefUpdate=true;const headBeforeFailure=branchHead;draft.status='published';const originalConsoleError=console.error;console.error=()=>{};let failedResponse;try{failedResponse=await worker.fetch(new Request('https://admin.techshiftdigital.com/api/articles',{method:'POST',headers:{...headers,'content-type':'application/json'},body:JSON.stringify({article:draft,originalId:draft.id})}),env);}finally{console.error=originalConsoleError;}const failed=await failedResponse.json();assert(failedResponse.status===500&&failed.code==='service_unavailable','A failed GitHub ref update must be reported as an error, never as a successful save');assert(branchHead===headBeforeFailure,'A failed ref update must not change the configured branch');
+ } finally {globalThis.fetch=originalFetch;await rm(testWorker,{force:true});await rm(temporary,{recursive:true,force:true});}
+-if(failures.length){console.error(`Scale publishing validation failed (${failures.length}):`);for(const failure of failures)console.error(`- ${failure}`);process.exit(1);}console.log('Scale publishing validation passed: 120 records (90 published, 30 drafts), 40 translation groups, one-request index listing, on-demand article loading, atomic article/index commits, publish pending state, and private unpublish state.');
++if(failures.length){console.error(`Scale publishing validation failed (${failures.length}):`);for(const failure of failures)console.error(`- ${failure}`);process.exit(1);}console.log('Scale publishing validation passed: 120 records (90 published, 30 drafts), 40 translation groups, one-request index listing, on-demand article loading, atomic article/index commits, verified branch reachability, correct Git reference updates, failed-update error handling, publish pending state, and private unpublish state.');
+--- a/qa/verify-publishing.mjs
++++ b/qa/verify-publishing.mjs
+@@ -15,7 +15,7 @@
+ const publicData=JSON.parse(await readFile(path.join(target,'data/articles.json'),'utf8'));if(!Array.isArray(publicData))fail('Public article data is not an array');if(publicData.some(article=>article.status==='draft'||article.url===null))fail('Draft metadata leaked into the public article data');if(await exists(path.join(target,'insights/replace-with-your-article-slug/index.html')))fail('Draft article was published');if(await exists(path.join(target,'content')))fail('Private content directory was copied into the public build');
+ for(const rel of ['admin/index.html','admin/editor.js','admin/admin.css','admin/config.js','admin/_headers','cloudflare-worker/src/index.js','cloudflare-worker/wrangler.toml','cloudflare-worker/package.json','content/articles-index.json','content/articles/en/replace-with-your-article-slug.json'])if(!await exists(path.join(root,rel)))fail(`Package missing ${rel}`);
+ const workerPackage=JSON.parse(await readFile(path.join(root,'cloudflare-worker/package.json'),'utf8'));if(!workerPackage.scripts?.deploy?.includes('wrangler@4.55.0'))fail('Worker deploy command is not pinned');
+-const worker=await readFile(path.join(root,'cloudflare-worker/src/index.js'),'utf8');for(const marker of ['Cf-Access-Jwt-Assertion','verifyAccessJwt','crypto.subtle.verify','ADMIN_EMAIL','ACCESS_AUD','ACCESS_TEAM_DOMAIN','GITHUB_TOKEN','TURNSTILE_SECRET_KEY','TURNSTILE_HOSTNAMES','TURNSTILE_ACTION','AbortSignal.timeout(10_000)','checked.action === TURNSTILE_ACTION','CONTACT_EMAIL','content/articles-index.json','/git/trees','fullArticlesLoaded:0'])if(!worker.includes(marker))fail(`Worker missing ${marker}`);
++const worker=await readFile(path.join(root,'cloudflare-worker/src/index.js'),'utf8');for(const marker of ['Cf-Access-Jwt-Assertion','verifyAccessJwt','crypto.subtle.verify','ADMIN_EMAIL','ACCESS_AUD','ACCESS_TEAM_DOMAIN','GITHUB_TOKEN','TURNSTILE_SECRET_KEY','TURNSTILE_HOSTNAMES','TURNSTILE_ACTION','AbortSignal.timeout(10_000)','checked.action === TURNSTILE_ACTION','CONTACT_EMAIL','content/articles-index.json','/git/trees','/git/refs/heads/','advanceBranch','The new commit is not reachable from the configured GitHub branch.','fullArticlesLoaded:0'])if(!worker.includes(marker))fail(`Worker missing ${marker}`);
+ const editor=await readFile(path.join(root,'admin/editor.js'),'utf8');for(const marker of ['articles?id=','originalId','result.deployment','full content loads only when opened'])if(!editor.includes(marker))fail(`Admin editor missing ${marker}`);
+ const privateIndex=JSON.parse(await readFile(path.join(root,'content/articles-index.json'),'utf8'));if(!Array.isArray(privateIndex)||!privateIndex.some(article=>article.status==='draft'))fail('Private article index does not include the example draft');
+ const allText=[];async function walkSource(directory){for(const entry of await readdir(directory,{withFileTypes:true})){if(['dist','admin-dist','node_modules'].includes(entry.name))continue;const file=path.join(directory,entry.name);if(entry.isDirectory())await walkSource(file);else if(/\.(?:js|mjs|json|toml|md|html|txt)$/.test(entry.name))allText.push(await readFile(file,'utf8'));}}await walkSource(root);const joined=allText.join('\n');if(/gh[ps]_[A-Za-z0-9]{30,}/.test(joined))fail('A GitHub token appears to be committed');
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "techshift-digital",
+-  "version": "5.2.1",
++  "version": "5.3.1",
+   "private": true,
+   "type": "module",
+   "scripts": {
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "techshift-digital",
+-  "version": "5.2.1",
++  "version": "5.3.1",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "techshift-digital",
+-      "version": "5.2.1",
++      "version": "5.3.1",
+       "engines": {
+         "node": ">=20"
+       }
+--- a/cloudflare-worker/package.json
++++ b/cloudflare-worker/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "techshift-publishing-api",
+-  "version": "5.2.1",
++  "version": "5.3.1",
+   "private": true,
+   "type": "module",
+   "scripts": {
+--- a/cloudflare-worker/package-lock.json
++++ b/cloudflare-worker/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "techshift-publishing-api",
+-  "version": "5.2.1",
++  "version": "5.3.1",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "techshift-publishing-api",
+-      "version": "5.2.1"
++      "version": "5.3.1"
+     }
+   }
+ }
+--- a/build.mjs
++++ b/build.mjs
+@@ -27,4 +27,4 @@
+ run('qa/verify-seo-remediation.mjs', ['dist']);
+ run('qa/verify-publishing.mjs', ['dist']);
+ 
+-console.log('TechShift Digital v5.2.1 build complete: dist/');
++console.log('TechShift Digital v5.3.1 build complete: dist/');
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,4 +1,13 @@
+ # Changelog
++
++## v5.3.1 — GitHub branch publishing hotfix
++
++- Corrected GitHub reference updates to use `PATCH /git/refs/heads/{branch}` while retaining `GET /git/ref/heads/{branch}` for reads.
++- Stopped treating every GitHub 404 as an optional missing file; failed branch updates now fail the save instead of reporting a detached commit as successful.
++- Added no-cache GitHub requests and post-update branch verification before the editor receives a success response.
++- Applied the same verified branch-update helper to article and video publishing.
++- Extended the 120-record publishing test to verify branch reachability, the correct REST endpoint, and failed-update error handling.
++- Did not restore, cherry-pick, or republish detached article commit `2622b91`.
+ 
+ ## v5.2.1 — final deployment candidate
+ 

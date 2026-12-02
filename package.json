@@ -1,11 +1,10 @@
 {
   "name": "techshift-digital",
-  "version": "5.2.1",
+  "version": "5.3.1",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "postbuild": "node scripts/apply-contact-mailto-fix.mjs dist && node scripts/verify-contact-mailto-fix.mjs dist",
     "build:admin": "node scripts/build-admin.mjs",
     "generate:public": "node scripts/generate-content.mjs public",
     "check": "node scripts/generate-content.mjs public && node qa/verify.mjs public && node qa/verify-seo-remediation.mjs public && node qa/verify-publishing.mjs public",

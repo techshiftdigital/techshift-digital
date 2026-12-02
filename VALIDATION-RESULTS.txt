@@ -1,0 +1,46 @@
+TechShift Digital publishing branch fix v5.3.1
+Validation date: 2 December 2026
+Deployment performed: NO
+Old detached commit recovered or republished: NO
+
+PASS - JavaScript syntax
+- cloudflare-worker/src/index.js
+- qa/test-publishing-scale.mjs
+
+PASS - Focused publishing regression test
+- 120 private records: 90 published and 30 drafts
+- 40 multilingual translation groups
+- One-request private-index listing and on-demand article loading
+- Atomic article + index commit construction
+- GitHub branch update uses PATCH /git/refs/heads/main
+- Returned commit is verified as reachable from the configured branch
+- Failed reference update returns an error and is not reported as saved
+- Publish-pending and private-unpublish states preserved
+
+PASS - Video Manager regression verifier
+- Owner-only UI markers
+- Authenticated GitHub route
+- Four-file synchronization
+- Duplicate prevention
+- Pending-deployment wording
+- Dynamic inventory checks
+
+PASS - Full release validation (`npm run validate:release`)
+- Public generation and publishing verification
+- 166 original videos preserved: 94 AI and 72 Excel
+- 75 tools across English, Spanish, and Brazilian Portuguese
+- SEO, sitemap, internal links, localized pages, and Contact flow checks
+- Public build, dist verification, admin build, Worker syntax, and scale test
+
+PASS - Patch verification
+- `git apply --check` succeeded against the merged v5.3.0 source baseline
+- Applying the patch reproduced all nine changed repository files byte-for-byte
+
+ENVIRONMENT LIMITATION - Wrangler dry run
+- `npm run check` passed in the Worker package.
+- `npm run dry-run` could not download `wrangler@4.55.0` because this execution environment's Microsoft npm package-feed proxy returned HTTP 403.
+- No Cloudflare deployment was attempted.
+- Run `npm run dry-run` and `npm run deploy` from an environment that can access the configured npm registry after merging the reviewed change to `main`.
+
+Explicit non-action
+- Commit 2622b91 and its Riemann hypothesis article were not restored, copied, cherry-picked, merged, or republished.
