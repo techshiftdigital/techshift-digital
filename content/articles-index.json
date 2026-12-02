@@ -1,5 +1,18 @@
 [
   {
+    "id": "en:claude-riemann-hypothesis-proof",
+    "path": "content/articles/en/claude-riemann-hypothesis-proof.json",
+    "slug": "claude-riemann-hypothesis-proof",
+    "title": "How Claude Helped Prove the 167-Year-Old Riemann Hypothesis",
+    "status": "published",
+    "language": "en",
+    "translationKey": "claude-riemann-hypothesis-proof",
+    "category": "artificial-intelligence",
+    "publishedAt": "2026-12-02",
+    "updatedAt": "2026-12-02",
+    "featured": false
+  },
+  {
     "id": "en:replace-with-your-article-slug",
     "path": "content/articles/en/replace-with-your-article-slug.json",
     "slug": "replace-with-your-article-slug",
