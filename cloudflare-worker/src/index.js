@@ -258,6 +258,202 @@ async function articles(request, env) {
   }
   return json({error:'Method not allowed.'}, 405, {allow:'GET, POST'});
 }
+
+const VIDEO_SOURCE_PATHS = Object.freeze({
+  AI: 'public/data/videos-ai.json',
+  Excel: 'public/data/videos-excel.json'
+});
+const VIDEO_DERIVED_PATH = 'public/data/videos.json';
+const VIDEO_MANIFEST_PATH = 'public/data/videos-manifest.json';
+const videoCategories = new Set(Object.keys(VIDEO_SOURCE_PATHS));
+const canonicalYoutubeUrl = id => `https://www.youtube.com/watch?v=${id}`;
+const youtubeThumbnailUrl = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+function youtubeId(value) {
+  const text = String(value || '').trim();
+  if (/^[A-Za-z0-9_-]{11}$/.test(text)) return text;
+  let url;
+  try { url = new URL(text); } catch { return ''; }
+  if (url.hostname.toLowerCase() === 'youtu.be') return url.pathname.split('/').filter(Boolean)[0] || '';
+  if (/(^|\.)youtube\.com$/i.test(url.hostname)) {
+    return url.searchParams.get('v') || url.pathname.match(/^\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{11})/)?.[1] || '';
+  }
+  return '';
+}
+function validateVideoSources(ai, excel) {
+  if (!Array.isArray(ai) || !Array.isArray(excel)) throw new Error('The authoritative video sources must be JSON arrays.');
+  const all = [...ai, ...excel];
+  const ids = new Set();
+  const recordIds = new Set();
+  for (const [category, records] of [['AI', ai], ['Excel', excel]]) for (const [index, record] of records.entries()) {
+    const id = String(record?.videoId || '').trim();
+    if (record?.category !== category) throw new Error(`${category} source record ${index + 1} has category ${record?.category || 'missing'}.`);
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error(`${category} source record ${index + 1} has an invalid YouTube ID.`);
+    if (!cleanText(record?.title, 200)) throw new Error(`Video ${id} has no title.`);
+    if (ids.has(id)) throw new Error(`Duplicate YouTube ID already exists: ${id}`);
+    ids.add(id);
+    const recordId = cleanText(record?.id || `video-${id}`, 220);
+    if (recordIds.has(recordId)) throw new Error(`Duplicate internal video record ID: ${recordId}`);
+    recordIds.add(recordId);
+  }
+  return all;
+}
+function buildVideoInventory(ai, excel) {
+  const all = validateVideoSources(ai, excel);
+  const compatibility = all.map((record, index) => {
+    const id = String(record.videoId).trim();
+    const category = record.category === 'Excel' ? 'Excel' : 'AI';
+    const title = cleanText(record.title, 200);
+    const description = cleanText(record.description || record.originalDescription || title, 5000);
+    return {
+      id:index + 1,
+      sourceId:cleanText(record.id || `video-${id}`, 220),
+      source:category === 'AI' ? 'videos-ai.json' : 'videos-excel.json',
+      category,
+      title:{en:title, es:title, 'pt-br':title},
+      description:{en:description, es:description, 'pt-br':description},
+      url:canonicalYoutubeUrl(id),
+      videoId:id,
+      youtubeId:id,
+      thumbnail:youtubeThumbnailUrl(id),
+      durationSeconds:record.durationSeconds ?? null,
+      publishedAt:record.publishedAt ?? null,
+      createdAt:record.createdAt ?? null,
+      privacy:cleanText(record.privacy || 'Public', 30)
+    };
+  });
+  const manifest = {
+    schemaVersion:2,
+    generatedFrom:['videos-ai.json','videos-excel.json'],
+    sources:{ai:'videos-ai.json',excel:'videos-excel.json'},
+    counts:{ai:ai.length,excel:excel.length,total:all.length,AI:ai.length,Excel:excel.length},
+    uniqueVideoCount:all.length
+  };
+  return {compatibility, manifest};
+}
+async function getFileAtRef(env, filePath, ref) {
+  return github(env, `/contents/${filePath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(ref)}`);
+}
+async function loadVideoSources(env) {
+  const branch = env.GITHUB_BRANCH || 'main';
+  const refPath = `/git/ref/heads/${branch.split('/').map(encodeURIComponent).join('/')}`;
+  const ref = await github(env, refPath);
+  const baseSha = ref?.object?.sha;
+  if (!baseSha) throw new Error('Could not resolve the configured GitHub branch.');
+  const baseCommit = await github(env, `/git/commits/${encodeURIComponent(baseSha)}`);
+  if (!baseCommit?.tree?.sha) throw new Error('Could not resolve the configured branch tree.');
+  const [aiFile, excelFile] = await Promise.all([
+    getFileAtRef(env, VIDEO_SOURCE_PATHS.AI, baseSha),
+    getFileAtRef(env, VIDEO_SOURCE_PATHS.Excel, baseSha)
+  ]);
+  if (!aiFile || !excelFile) throw new Error('One or both authoritative video source files are missing from GitHub.');
+  const ai = JSON.parse(base64ToText(aiFile.content));
+  const excel = JSON.parse(base64ToText(excelFile.content));
+  validateVideoSources(ai, excel);
+  return {branch, refPath, baseSha, baseTreeSha:baseCommit.tree.sha, ai, excel};
+}
+async function commitVideoInventory(env, state, title, mode) {
+  const {compatibility, manifest} = buildVideoInventory(state.ai, state.excel);
+  const writes = [
+    [VIDEO_SOURCE_PATHS.AI, state.ai],
+    [VIDEO_SOURCE_PATHS.Excel, state.excel],
+    [VIDEO_DERIVED_PATH, compatibility],
+    [VIDEO_MANIFEST_PATH, manifest]
+  ];
+  const blobs = await Promise.all(writes.map(async ([path, value]) => ({
+    path,
+    mode:'100644',
+    type:'blob',
+    sha:await createBlob(env, `${JSON.stringify(value, null, 2)}\n`)
+  })));
+  const tree = await github(env, '/git/trees', {
+    method:'POST',
+    headers:{'content-type':'application/json'},
+    body:JSON.stringify({base_tree:state.baseTreeSha, tree:blobs})
+  });
+  const commit = await github(env, '/git/commits', {
+    method:'POST',
+    headers:{'content-type':'application/json'},
+    body:JSON.stringify({message:`videos(${mode}): ${title}`, tree:tree.sha, parents:[state.baseSha]})
+  });
+  await github(env, state.refPath, {
+    method:'PATCH',
+    headers:{'content-type':'application/json'},
+    body:JSON.stringify({sha:commit.sha, force:false})
+  });
+  return {commitSha:commit.sha, counts:manifest.counts};
+}
+function publicVideo(record) {
+  const id = String(record.videoId).trim();
+  return {title:cleanText(record.title, 200),category:record.category === 'Excel' ? 'Excel' : 'AI',videoId:id,url:canonicalYoutubeUrl(id),thumbnail:youtubeThumbnailUrl(id)};
+}
+async function videos(request, env) {
+  requireAdminOrigin(request);
+  await requireAdmin(request, env);
+  if (!env.GITHUB_TOKEN) return json({error:'GITHUB_TOKEN is not configured.'}, 503);
+  if (request.method === 'GET') {
+    const state = await loadVideoSources(env);
+    const records = [...state.ai, ...state.excel].map(publicVideo);
+    return json({videos:records, counts:{AI:state.ai.length, Excel:state.excel.length, total:records.length}, source:'github'});
+  }
+  if (request.method === 'POST') {
+    const body = await request.json().catch(() => null);
+    const title = cleanText(body?.video?.title, 200);
+    const category = cleanText(body?.video?.category, 20);
+    const id = youtubeId(body?.video?.url);
+    const originalVideoId = cleanText(body?.originalVideoId, 20);
+    if (!title) return json({error:'A video title is required.'}, 400);
+    if (!videoCategories.has(category)) return json({error:'Select AI or Excel.'}, 400);
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return json({error:'Enter a valid YouTube URL.'}, 400);
+
+    const state = await loadVideoSources(env);
+    const locations = [
+      {category:'AI', records:state.ai},
+      {category:'Excel', records:state.excel}
+    ];
+    let existing = null;
+    let existingLocation = null;
+    if (originalVideoId) {
+      for (const location of locations) {
+        const index = location.records.findIndex(record => String(record.videoId).trim() === originalVideoId);
+        if (index !== -1) { existing = location.records[index]; existingLocation = {...location, index}; break; }
+      }
+      if (!existing) return json({error:'The video being edited no longer exists. Refresh the library and try again.'}, 409);
+    }
+    const duplicate = locations.some(location => location.records.some(record => String(record.videoId).trim() === id && String(record.videoId).trim() !== originalVideoId));
+    if (duplicate) return json({error:`YouTube ID ${id} already exists in the video library.`}, 409);
+
+    const oldTitle = cleanText(existing?.title, 200);
+    const record = {
+      ...(existing || {}),
+      id:cleanText(existing?.id || `video-${id}`, 220),
+      title,
+      description:!existing || cleanText(existing.description, 5000) === oldTitle ? title : cleanText(existing.description, 5000),
+      category,
+      url:canonicalYoutubeUrl(id),
+      videoId:id,
+      durationSeconds:existing?.durationSeconds ?? null,
+      publishedAt:existing?.publishedAt ?? null,
+      createdAt:existing?.createdAt || new Date().toISOString(),
+      privacy:'Public',
+      originalDescription:!existing || cleanText(existing.originalDescription, 5000) === oldTitle ? title : cleanText(existing.originalDescription, 5000)
+    };
+    if (existingLocation) existingLocation.records.splice(existingLocation.index, 1);
+    const target = category === 'AI' ? state.ai : state.excel;
+    if (existingLocation?.category === category) target.splice(Math.min(existingLocation.index, target.length), 0, record);
+    else target.unshift(record);
+    validateVideoSources(state.ai, state.excel);
+    const mode = existing ? 'update' : 'add';
+    const deployment = await commitVideoInventory(env, state, title, mode);
+    return json({
+      video:publicVideo(record),
+      deployment:{state:'pending',commitSha:deployment.commitSha,counts:deployment.counts,publicUrl:`https://techshiftdigital.com/videos/`},
+      message:'Saved all four video files to GitHub. Cloudflare deployment is pending; verify a successful build and the public video library before treating this change as live.'
+    });
+  }
+  return json({error:'Method not allowed.'}, 405, {allow:'GET, POST'});
+}
+
 async function contact(request, env) {
   requireContactOrigin(request);
   if (request.method !== 'POST') return json({error:'Method not allowed.', code:'method_not_allowed'}, 405, {allow:'POST'});
@@ -278,6 +474,7 @@ export default {
     try {
       const url = new URL(request.url);
       if (url.pathname === '/api/articles') return await articles(request, env);
+      if (url.pathname === '/api/videos') return await videos(request, env);
       if (url.pathname === '/api/contact') return await contact(request, env);
       return json({error:'Not found.', code:'not_found'}, 404);
     } catch (error) {
