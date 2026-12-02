@@ -37,6 +37,53 @@ async function github(env, url, options = {}) {
   if (!response.ok) throw new Error(`GitHub ${response.status}: ${body.message || 'request failed'}`);
   return body;
 }
+class GitHubBranchUpdateError extends Error {
+  constructor(message, commitSha, ref) {
+    super(message);
+    this.name = 'GitHubBranchUpdateError';
+    this.code = 'github_branch_update_failed';
+    this.commitSha = commitSha;
+    this.ref = ref;
+  }
+}
+function githubBranchRefPaths(branchValue) {
+  const branch = String(branchValue || 'main').replace(/^refs\/heads\//, '');
+  const encoded = branch.split('/').map(encodeURIComponent).join('/');
+  return {
+    branch,
+    ref:`refs/heads/${branch}`,
+    read:`/git/ref/heads/${encoded}`,
+    update:`/git/refs/heads/${encoded}`
+  };
+}
+async function updateGitHubBranchAndVerify(env, branch, commitSha) {
+  const paths = githubBranchRefPaths(branch);
+  let updated;
+  try {
+    updated = await github(env, paths.update, {
+      method:'PATCH',
+      headers:{'content-type':'application/json'},
+      body:JSON.stringify({sha:commitSha, force:false})
+    });
+  } catch (error) {
+    throw new GitHubBranchUpdateError(`GitHub created commit ${commitSha}, but could not update ${paths.ref}: ${error.message}`, commitSha, paths.ref);
+  }
+  if (updated?.object?.sha !== commitSha) {
+    throw new GitHubBranchUpdateError(`GitHub created commit ${commitSha}, but did not confirm that ${paths.ref} was updated. The change was not published to the branch.`, commitSha, paths.ref);
+  }
+
+  let verified;
+  try {
+    verified = await github(env, paths.read);
+  } catch (error) {
+    throw new GitHubBranchUpdateError(`GitHub updated ${paths.ref} to commit ${commitSha}, but branch verification failed: ${error.message}`, commitSha, paths.ref);
+  }
+  const verifiedSha = verified?.object?.sha;
+  if (verifiedSha !== commitSha) {
+    throw new GitHubBranchUpdateError(`GitHub created commit ${commitSha}, but verification found ${paths.ref} at ${verifiedSha || 'an unknown commit'}. The save was not confirmed.`, commitSha, paths.ref);
+  }
+  return {ref:paths.ref, sha:verifiedSha};
+}
 async function getFile(env, filePath) {
   return github(env, `/contents/${filePath.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(env.GITHUB_BRANCH || 'main')}`);
 }
@@ -336,7 +383,7 @@ async function getFileAtRef(env, filePath, ref) {
 }
 async function loadVideoSources(env) {
   const branch = env.GITHUB_BRANCH || 'main';
-  const refPath = `/git/ref/heads/${branch.split('/').map(encodeURIComponent).join('/')}`;
+  const refPath = githubBranchRefPaths(branch).read;
   const ref = await github(env, refPath);
   const baseSha = ref?.object?.sha;
   if (!baseSha) throw new Error('Could not resolve the configured GitHub branch.');
@@ -376,12 +423,8 @@ async function commitVideoInventory(env, state, title, mode) {
     headers:{'content-type':'application/json'},
     body:JSON.stringify({message:`videos(${mode}): ${title}`, tree:tree.sha, parents:[state.baseSha]})
   });
-  await github(env, state.refPath, {
-    method:'PATCH',
-    headers:{'content-type':'application/json'},
-    body:JSON.stringify({sha:commit.sha, force:false})
-  });
-  return {commitSha:commit.sha, counts:manifest.counts};
+  const branch = await updateGitHubBranchAndVerify(env, state.branch, commit.sha);
+  return {commitSha:commit.sha, counts:manifest.counts, ref:branch.ref};
 }
 function publicVideo(record) {
   const id = String(record.videoId).trim();
@@ -444,11 +487,17 @@ async function videos(request, env) {
     else target.unshift(record);
     validateVideoSources(state.ai, state.excel);
     const mode = existing ? 'update' : 'add';
-    const deployment = await commitVideoInventory(env, state, title, mode);
+    let deployment;
+    try {
+      deployment = await commitVideoInventory(env, state, title, mode);
+    } catch (error) {
+      if (error instanceof GitHubBranchUpdateError) return json({error:error.message, code:error.code, commitSha:error.commitSha, ref:error.ref}, 502);
+      throw error;
+    }
     return json({
       video:publicVideo(record),
-      deployment:{state:'pending',commitSha:deployment.commitSha,counts:deployment.counts,publicUrl:`https://techshiftdigital.com/videos/`},
-      message:'Saved all four video files to GitHub. Cloudflare deployment is pending; verify a successful build and the public video library before treating this change as live.'
+      deployment:{state:'pending',commitSha:deployment.commitSha,ref:deployment.ref,verified:true,counts:deployment.counts,publicUrl:`https://techshiftdigital.com/videos/`},
+      message:`Saved all four video files to GitHub. Verified ${deployment.ref} at commit ${deployment.commitSha}. Cloudflare deployment is pending; verify a successful build and the public video library before treating this change as live.`
     });
   }
   return json({error:'Method not allowed.'}, 405, {allow:'GET, POST'});
