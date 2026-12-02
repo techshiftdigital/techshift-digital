@@ -69,7 +69,42 @@ if (await exists(toolsPath)) {
 if (!sourceOnly) {
   const sourceHtml = await list(source, '.html');
   const outputHtml = await list(target, '.html');
-  if (sourceHtml.length !== outputHtml.length) fail(`HTML count changed: public has ${sourceHtml.length}; target has ${outputHtml.length}`);
+  const relativeHtmlPath = (base, file) => path.relative(base, file).split(path.sep).join('/');
+  const sourcePaths = new Set(sourceHtml.map((file) => relativeHtmlPath(source, file)));
+  const outputPaths = new Set(outputHtml.map((file) => relativeHtmlPath(target, file)));
+  const articles = await json(path.join(target, 'data', 'articles.json'));
+  const articlePages = new Set();
+  const siteOrigin = 'https://techshiftdigital.com';
+
+  if (Array.isArray(articles)) {
+    for (const article of articles) {
+      if (!article || article.status === 'draft' || typeof article.url !== 'string' || !article.url.trim()) {
+        fail('Invalid article entry in generated public data');
+        continue;
+      }
+      let url;
+      try { url = new URL(article.url, siteOrigin); }
+      catch { fail(`Invalid generated article URL: ${article.url}`); continue; }
+      const route = url.pathname.replace(/^\/+|\/+$/g, '').replace(/\/index\.html$/, '');
+      if (url.origin !== siteOrigin || !/^(?:(?:es|pt-br)\/)?insights\/[a-z0-9-]+$/.test(route)) {
+        fail(`Unexpected generated article route: ${article.url}`);
+        continue;
+      }
+      articlePages.add(`${route}/index.html`);
+    }
+  } else {
+    fail('Generated article data must be an array');
+  }
+
+  for (const page of sourcePaths) {
+    if (!outputPaths.has(page)) fail(`Existing HTML page missing from build: ${page}`);
+  }
+  for (const page of articlePages) {
+    if (!outputPaths.has(page)) fail(`Missing generated article page: ${page}`);
+  }
+  for (const page of outputPaths) {
+    if (!sourcePaths.has(page) && !articlePages.has(page)) fail(`Unexpected generated HTML page: ${page}`);
+  }
 
   for (const [sourceFile, outputName] of [[aiPath, 'videos-ai.json'], [excelPath, 'videos-excel.json']]) {
     const sourceRaw = await readFile(sourceFile, 'utf8').catch(() => '');
@@ -109,4 +144,4 @@ if (problems.length) {
 }
 console.log(sourceOnly
   ? `Source verification passed: ${originals.length} original videos and required assets.`
-  : `Verified ${originals.length} original videos, unchanged HTML count, canonical links/thumbnails, and preserved tool data.`);
+  : `Verified ${originals.length} original videos, expected source and article HTML pages, canonical links/thumbnails, and preserved tool data.`);
