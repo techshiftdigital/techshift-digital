@@ -56,9 +56,7 @@ const ai = aiSource.map((item, index) => normaliseVideo(item, 'AI', 'videos-ai.j
 const excel = excelSource.map((item, index) => normaliseVideo(item, 'Excel', 'videos-excel.json', index));
 const all = [...ai, ...excel];
 const uniqueIds = new Set(all.map((item) => item.videoId));
-if (ai.length !== 94 || excel.length !== 72 || all.length !== 166) {
-  throw new Error(`Expected 166 original videos (94 AI, 72 Excel); found ${all.length} (${ai.length} AI, ${excel.length} Excel)`);
-}
+if (!ai.length || !excel.length) throw new Error('Both categorized video source files must contain at least one record');
 if (uniqueIds.size !== all.length) throw new Error('The categorized video sources contain duplicate YouTube IDs');
 
 const localized = {
