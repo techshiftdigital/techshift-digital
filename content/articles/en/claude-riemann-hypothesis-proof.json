@@ -23,7 +23,7 @@
     "machine checked proof",
     "Millennium Prize Problems"
   ],
-  "featuredImage": "",
+  "featuredImage": "/assets/hero.webp",
   "youtube": "https://youtu.be/RZDz_Ls30Is",
   "author": {
     "name": "TechShift Digital",
@@ -31,17 +31,71 @@
     "bio": "Practical intelligence for modern work."
   },
   "publishedAt": "2026-12-02",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "featured": false,
   "blocks": [
     {
       "type": "heading",
       "level": 2,
-      "text": "The 17-Million-Line Proof"
+      "text": "Claude and the Riemann Hypothesis: How AI-Assisted Proof Verification Works"
     },
     {
       "type": "paragraph",
-      "html": "Seventeen million lines of code. A mathematical question dating back to 1859. And an unusual result: independent software could verify the proof before mathematicians had a complete explanation they could read from start to finish.\nOn November 20, 2026, mathematician Levent Alpöge released a formal proof he developed with Anthropic’s Claude. The headline “Claude solved it” leaves out two parts of the story: the human collaboration that produced the argument and the independent checks that made it credible.\nWhat Is the Riemann Hypothesis?\nPrime numbers are the building blocks of whole numbers. Mathematicians can estimate how many primes lie below a given number, but the actual count can differ from that estimate. The Riemann hypothesis puts a limit on how large that difference can be.\nBernhard Riemann connected the problem to a mathematical object called the zeta function. His hypothesis says that all of the function’s nontrivial zeros lie on one vertical line in the complex plane. Checking trillions of examples can give strong evidence, but a proof has to show why there can be no exception.\nWhat Did Claude Actually Do?\nAlpöge worked back and forth with Claude over roughly six weeks. The work used Lean, a proof assistant, and Mathlib, a library of mathematical results already expressed in a form Lean can check. The original release ran to about 17 million lines of Lean code. That’s the size of the formal library, not the number of new mathematical ideas or evidence that Claude worked alone.\nA much shorter formal proof followed days later and also passed independent checks. The two versions show how differently a formal argument can be expressed without changing what it proves.\nHow Did Independent Checkers Verify It?\nThe reviewers asked two questions: Does the argument follow logically, and does it prove the right statement? A flawless proof of a weaker claim would not settle the original problem.\nIndependent comparison tools confirmed that the theorem matched Mathlib’s standard formulation of the Riemann hypothesis. Lean’s official checker and independently implemented checkers also accepted the exported proof. These programs aren’t language models. They don’t judge whether an argument sounds convincing. They check whether the formal steps follow from the stated rules and assumptions.\nIf It Passed, Why Are Mathematicians Still Studying It?\nChecking that a proof works is different from understanding why it works. A checker can establish that the conclusion follows. It doesn’t tell a researcher which insight unlocked the problem, which steps could be simplified, or where the method might work next.\nMathematicians are already writing guides to the original and shorter versions. Separately, the Clay Mathematics Institute still lists the problem as Active. The institute’s listing and the independent verification of a specific proof are two different things.\nWhat This Changes Beyond Mathematics\nThe takeaway isn’t that AI can produce millions of lines of code. It’s that generating an answer and verifying it can be separate jobs. If AI produces a financial analysis, check the totals against the underlying workbook. If it summarizes a policy, trace the key claims to the original text. If it writes code, test the behavior against requirements defined independently of the model.\nClaude helped develop the argument. Independent software checked it. People are now working to explain it. What makes this result noteworthy is that we can check the answer without taking the AI’s word for it."
+      "html": "Seventeen million lines of code. A mathematical question dating back to 1859. And an unusual result: independent software could verify the proof before mathematicians had a complete explanation they could read from start to finish.\nOn November 20, 2026, mathematician Levent Alpöge released a formal proof he developed with Anthropic’s Claude. The headline “Claude solved it” leaves out two parts of the story: the human collaboration that produced the argument and the independent checks that made it credible."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What Is the Riemann Hypothesis?"
+    },
+    {
+      "type": "paragraph",
+      "html": "Prime numbers are the building blocks of whole numbers. Mathematicians can estimate how many primes lie below a given number, but the actual count can differ from that estimate. The Riemann hypothesis puts a limit on how large that difference can be.\nBernhard Riemann connected the problem to a mathematical object called the zeta function. His hypothesis says that all of the function’s nontrivial zeros lie on one vertical line in the complex plane. Checking trillions of examples can give strong evidence, but a proof has to show why there can be no exception."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What Did Claude Actually Do?"
+    },
+    {
+      "type": "paragraph",
+      "html": "Alpöge worked back and forth with Claude over roughly six weeks. The work used Lean, a proof assistant, and Mathlib, a library of mathematical results already expressed in a form Lean can check.\nThe original release ran to about 17 million lines of Lean code. That’s the size of the formal library, not the number of new mathematical ideas or evidence that Claude worked alone.\nA much shorter formal proof followed days later and also passed independent checks. The two versions show how differently a formal argument can be expressed without changing what it proves."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How Did Independent Checkers Verify the Proof?"
+    },
+    {
+      "type": "paragraph",
+      "html": "The reviewers asked two questions: Does the argument follow logically, and does it prove the right statement? A flawless proof of a weaker claim would not settle the original problem.\nIndependent comparison tools confirmed that the theorem matched Mathlib’s standard formulation of the Riemann hypothesis. Lean’s official checker and independently implemented checkers also accepted the exported proof.\nThese programs aren’t language models. They don’t judge whether an argument sounds convincing. They check whether the formal steps follow from the stated rules and assumptions."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Why Are Mathematicians Still Studying the Proof?"
+    },
+    {
+      "type": "paragraph",
+      "html": "Checking that a proof works is different from understanding why it works.\nA checker can establish that the conclusion follows. It doesn’t tell a researcher which insight unlocked the problem, which steps could be simplified, or where the method might work next.\nMathematicians are already writing guides to the original and shorter versions. Separately, the Clay Mathematics Institute still lists the problem as Active.\nThe institute’s listing and the independent verification of a specific proof are two different things."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What Does This Mean for AI Beyond Mathematics?"
+    },
+    {
+      "type": "paragraph",
+      "html": "The takeaway isn’t that AI can produce millions of lines of code. It’s that generating an answer and verifying it can be separate jobs.\nIf AI produces a financial analysis, check the totals against the underlying workbook.\nIf it summarizes a policy, trace the key claims to the original text.\nIf it writes code, test the behavior against requirements defined independently of the model."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Conclusion: AI Can Assist, but Independent Verification Matters"
+    },
+    {
+      "type": "paragraph",
+      "html": "Claude helped develop the argument. Independent software checked it. People are now working to explain it.\nWhat makes this result noteworthy is that we can check the answer without taking the AI’s word for it."
     }
   ],
   "id": "en:claude-riemann-hypothesis-proof"
