@@ -1,5 +1,18 @@
 [
   {
+    "id": "en:ai-cyber-collapse-fact-check",
+    "path": "content/articles/en/ai-cyber-collapse-fact-check.json",
+    "slug": "ai-cyber-collapse-fact-check",
+    "title": "AI Cyber Collapse? 5 Viral Claims Fact-Checked",
+    "status": "draft",
+    "language": "en",
+    "translationKey": "ai-cyber-collapse-fact-check",
+    "category": "artificial-intelligence",
+    "publishedAt": "2026-12-03",
+    "updatedAt": "2026-12-03",
+    "featured": false
+  },
+  {
     "id": "en:claude-riemann-hypothesis-proof",
     "path": "content/articles/en/claude-riemann-hypothesis-proof.json",
     "slug": "claude-riemann-hypothesis-proof",

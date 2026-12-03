@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "slug": "ai-cyber-collapse-fact-check",
+  "status": "draft",
+  "language": "en",
+  "translationKey": "ai-cyber-collapse-fact-check",
+  "title": "AI Cyber Collapse? 5 Viral Claims Fact-Checked",
+  "seoTitle": "AI Cyber Collapse? 5 Viral Claims Fact-Checked | TechShift Digital",
+  "description": "Fact-check five AI cyber collapse claims, from the NSA encryption warning and UK banking advice to the alleged Five Eyes attack and 72-hour scenario.",
+  "excerpt": "An encryption warning, two government cyber incidents, and a 72-hour chart were presented as one unfolding crisis. Here’s what the evidence actually supports.",
+  "category": "artificial-intelligence",
+  "tags": [
+    "AI cybersecurity",
+    "AI cyber collapse",
+    "cyber fact check",
+    "NSA encryption advisory",
+    "post quantum cryptography",
+    "harvest now decrypt later",
+    "UK banking outage",
+    "DWP cyber attack",
+    "Canada NEXCOL",
+    "FBI Countershift",
+    "Five Eyes cyber claims",
+    "72 hour cyber scenario"
+  ],
+  "featuredImage": "/assets/hero.webp",
+  "youtube": "https://youtu.be/Kq9r8kyqVpU",
+  "author": {
+    "name": "TechShift Digital",
+    "type": "editorial",
+    "bio": "Practical intelligence for modern work."
+  },
+  "publishedAt": "2026-12-03",
+  "updatedAt": "2026-12-03",
+  "featured": false,
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Introduction"
+    },
+    {
+      "type": "paragraph",
+      "html": "An urgent encryption advisory. A UK minister talking about a second bank account. Government portals briefly taken offline. Add a 72-hour countdown, and separate headlines start to look like one unfolding crisis.\nThe verdict: The encryption warning and government cyber incidents were real. The evidence does not establish that AI broke everyday encryption, that the incidents were coordinated, or that a global digital collapse was underway. The difference becomes clear when you put the dates and official statements back into the story."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Did the NSA say AI had already broken encryption?"
+    },
+    {
+      "type": "paragraph",
+      "html": "No. The NSA urged faster migration to post-quantum cryptography for U.S. national security systems.\nOn December 2, 2026, the NSA called for urgent action to modernize the cryptography protecting those systems. A separate joint statement from the Office of the National Cyber Director, the NSA, and the Cybersecurity and Infrastructure Security Agency said recent AI advances did not present an immediate and widespread threat to the cryptography discussed.\nOne reason to act now is “harvest now, decrypt later.” An attacker can collect encrypted information today in the hope of decrypting it later, when the necessary capabilities exist. That matters for information that needs to stay confidential for years. It is not evidence that someone can read your private messages or access your bank account today."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Did the UK government tell people to open a second bank account?"
+    },
+    {
+      "type": "paragraph",
+      "html": "No. A minister suggested it as a personal precaution, not as official government guidance.\nOn BBC Radio 4 on December 2, UK AI minister Kanishka Narayan said he kept two accounts and suggested others might consider doing the same for resilience. Downing Street later clarified that the remarks were personal and did not represent official guidance.\nThere is a practical distinction here: losing access to a banking app during an outage is not the same as losing the money in your account. An alternative way to pay can be useful during a disruption, but the interview was not evidence that banks were about to freeze accounts."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Did five headlines point to “24 hours to World War III”?"
+    },
+    {
+      "type": "paragraph",
+      "html": "The headlines did not establish a single chain of events or a countdown.\nThe stories bundled together included a Swiss arms-export policy debate, the FBI’s November 30 launch of a cyber-defense campaign, and December 1 reporting on Russian strikes in Ukraine, concerns about a possible Russian space weapon, and Iranian claims about tanker mine strikes near the Strait of Hormuz. They did not all occur on the same day. Some were confirmed developments; others were assessments or claims that needed attribution.\nThe FBI example shows why the distinction matters. Countershift was a campaign to help organizations strengthen their defenses and keep essential services running during intrusions. Its launch was not a report that a new attack had taken place. Putting it next to military headlines did not make it part of those events."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Were the U.S., UK, and Canada hit by one coordinated AI cyberattack?"
+    },
+    {
+      "type": "paragraph",
+      "html": "The public statements reviewed did not establish a common attacker or a coordinated Five Eyes operation.\n\n- Canada: Global Affairs Canada said it became aware of a breach of its export controls portal on November 25. The portal was temporarily taken offline for protective measures and restored on November 28. A December 2 update said about 125,000 documents were affected.\n- United Kingdom: The Department for Work and Pensions told Parliament that it took some services offline after detecting suspicious activity. Officials believed AI tools helped enable the attack. The department said regular benefit and pension payments continued while the investigation was underway.\n- United States: The FBI’s Countershift launch was defensive outreach, not evidence that U.S. systems went down in the same operation.\nTwo organizations can encounter similar tools without being targeted by the same actor. And when defenders shut down an online service to contain an incident, that is different from an attacker disabling every system behind it."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Does a 72-hour chart predict when power and water will fail?"
+    },
+    {
+      "type": "paragraph",
+      "html": "No. A tabletop timeline describes assumed events so teams can practice making decisions. It does not show that those events will happen.\nTechShift could not independently verify the original post behind the chart. As described, the timeline starts with phishing and ends with widespread infrastructure disruption. Those stages are scenario assumptions, not observations. A useful exercise would ask: Who can take a service offline? How do customers get updates if the main portal is unavailable? What needs to be checked before bringing systems back?\nThe point of the exercise is to uncover gaps in a response plan, not to put a timestamp on a blackout."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What to do when the next alarming cyber headline appears"
+    },
+    {
+      "type": "paragraph",
+      "html": "- Check the event date, not just the publication date. A new article may cover an incident from days or weeks earlier.\n- Read what the original source actually confirmed. Look for the difference between “believes,” “confirmed,” and “taken offline as a precaution.”\n- Ask what connects the incidents. Similar timing or references to AI are not enough to establish coordination.\n- Prepare for ordinary disruption. Keep software updated, use multifactor authentication where available, and check outages through the provider’s official app or website. At work, rehearse who can isolate an affected system and how essential services will continue while it is offline.\nBottom line: Take real cyber risks seriously. Give an advisory, a confirmed breach, and a hypothetical exercise the weight each deserves. A countdown graphic does not make them one event."
+    }
+  ],
+  "id": "en:ai-cyber-collapse-fact-check"
+}
