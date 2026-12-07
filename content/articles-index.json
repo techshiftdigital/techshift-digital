@@ -1,5 +1,18 @@
 [
   {
+    "id": "en:50-free-software-alternatives",
+    "path": "content/articles/en/50-free-software-alternatives.json",
+    "slug": "50-free-software-alternatives",
+    "title": "STOP Paying for These 50 Apps! FREE Alternatives That Actually Work",
+    "status": "published",
+    "language": "en",
+    "translationKey": "50-free-software-alternatives",
+    "category": "artificial-intelligence",
+    "publishedAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "featured": false
+  },
+  {
     "id": "en:ai-cyber-collapse-fact-check",
     "path": "content/articles/en/ai-cyber-collapse-fact-check.json",
     "slug": "ai-cyber-collapse-fact-check",
