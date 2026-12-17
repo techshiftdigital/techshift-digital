@@ -26,6 +26,19 @@
     "featured": false
   },
   {
+    "id": "en:ai-hackers-got-trapped-playing-video-games",
+    "path": "content/articles/en/ai-hackers-got-trapped-playing-video-games.json",
+    "slug": "ai-hackers-got-trapped-playing-video-games",
+    "title": "AI Hackers Got Trapped Playing Video Games",
+    "status": "published",
+    "language": "en",
+    "translationKey": "ai-hackers-got-trapped-playing-video-games",
+    "category": "artificial-intelligence",
+    "publishedAt": "2026-12-17",
+    "updatedAt": "2026-12-17",
+    "featured": false
+  },
+  {
     "id": "en:claude-riemann-hypothesis-proof",
     "path": "content/articles/en/claude-riemann-hypothesis-proof.json",
     "slug": "claude-riemann-hypothesis-proof",
